@@ -22,13 +22,13 @@
       --color-border: #ece9e9;
     }
     .doc-image {
-  max-width: 100%;
-  height: auto;
-  display: block;
-  margin: 1.25rem 0;
-  border: 1px dashed var(--color-border);
-  border-radius: 4px;
-}
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 1.25rem 0;
+      border: 1px dashed var(--color-border);
+      border-radius: 4px;
+    }
 
     html[data-theme="dark"] {
       --color-fill: #212737;
@@ -387,6 +387,7 @@
       <li class="toc-lvl-3"><a href="#standard-spiel">Standard-Spiel</a></li>
       <li class="toc-lvl-3"><a href="#bagel">Bagel</a></li>
       <li class="toc-lvl-3"><a href="#items-modus">Items-Modus</a></li>
+      <li class="toc-lvl-2"><a href="#achievements">Achievements / Erfolge</a></li>
       <li class="toc-lvl-2"><a href="#ergebnis">Ergebnis</a></li>
       <li class="toc-lvl-3"><a href="#rangliste">Rangliste</a></li>
       <li class="toc-lvl-3"><a href="#events">Events</a></li>
@@ -438,6 +439,59 @@
             </tr>
           </thead>
           <tbody>
+            <tr>
+              <td><strong>Version 1.20</strong></td>
+              <td>
+                <ul>
+                  <li>Achievements-System (Bronze, Silber &amp; Gold Erfolge) eingeführt</li>
+                  <li>Spieler können im laufenden Spiel entfernt werden</li>
+                  <li>Auswertungs-Graph mit neuen Wertungs-Metriken &amp; Spielerauswahl</li>
+                  <li>Bagel-Video-Streaming über den lokalen Webserver &amp; Bagel-auf-Bagel Video</li>
+                  <li>Schutz vor spielbrechendem mehrfachem Zurückgehen</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Version 1.19</strong></td>
+              <td>
+                <ul>
+                  <li>Quick-Start-Guide (Schnellanleitung) eingeführt</li>
+                  <li>Zurück-Funktion im laufenden Spiel hinzugefügt</li>
+                  <li>Überarbeitung &amp; Stabilitätsverbesserungen des lokalen Webservers</li>
+                  <li>Fehler bei der Item-Zuteilung behoben</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Version 1.18</strong></td>
+              <td>
+                <ul>
+                  <li>Visuelle Überarbeitung der Einwiege-Phasen &amp; Punktebeschreibung</li>
+                  <li>Zielwert-Eingabe auf ganze Zahlen (Integer) beschränkt</li>
+                  <li>UI-Tipps / Hinweise ausblendbar &amp; in Optionen steuerbar</li>
+                  <li>Gewinner-Animation am Spielende hinzugefügt</li>
+                  <li>Sortierungseinstellungen werden zwischen App-Starts gespeichert</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Version 1.17</strong></td>
+              <td>
+                <ul>
+                  <li>Initiale Version für den geschlossenen Test</li>
+                  <li>Feedback eingearbeitet &amp; Grafik-Bugs behoben</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Version 1.16</strong></td>
+              <td>
+                <ul>
+                  <li>Aktives Scannen nach Bluetooth-Waagen in der Nähe</li>
+                  <li>Webhook- &amp; Server-HTML angepasst</li>
+                </ul>
+              </td>
+            </tr>
             <tr>
               <td><strong>Version 1.15</strong></td>
               <td>
@@ -503,11 +557,11 @@
 
       <h2 id="waage-einrichten">Waage einrichten</h2>
       <p>
-        Um die Bluetooth-Funktionen der Waage zu nutzen, musst du die MAC-Adresse deiner Waage herausfinden:
+        Um die Bluetooth-Funktionen der Waage zu nutzen, verbindest du deine Waage direkt in der App:
       </p>
       <ul>
-        <li><strong>MAC-Adresse ermitteln:</strong> Du kannst die Adresse mit Apps wie „nRF Connect“ herausfinden (oder die Suchfunktion direkt in der App nutzen, um Bluetooth-Waagen in der Umgebung zu finden). Die Adresse hat typischerweise die Form <code>FF:03:00:6A:F5:06</code>.</li>
-        <li><strong>In der App eintragen:</strong> Trage die Adresse in den Bluetooth-Optionen der App ein. <em>Service UUID</em> und <em>Characteristic UUID</em> bleiben in der Regel unverändert.</li>
+        <li><strong>Bluetooth-Scan in der App:</strong> Gehe in den Optionen zu <em>Bluetooth</em>. Über den integrierten Such-Scan kannst du Bluetooth-Waagen in der Umgebung direkt suchen, auswählen und koppeln (eine externe App wie „nRF Connect“ ist dadurch meist nicht mehr notwendig).</li>
+        <li><strong>MAC-Adresse manuell eintragen:</strong> Alternativ kannst du die MAC-Adresse deiner Waage (z.&nbsp;B. <code>FF:03:00:6A:F5:06</code>) manuell eintragen. <em>Service UUID</em> und <em>Characteristic UUID</em> bleiben in der Regel unverändert.</li>
         <li><strong>Speichern &amp; Verwalten:</strong> Das Eintragen der MAC-Adresse ist nur einmalig notwendig. Wenn du und deine Freunde mehrere Waagen verwendet, könnt ihr diesen Namen geben und sie entsprechend speichern und laden.</li>
       </ul>
       <p>Eine Liste kompatibler Waagen findest du im Kapitel <a href="#hardware">Hardware</a>.</p>
@@ -574,6 +628,13 @@
           </ul>
         </li>
         <li>
+          <strong>Sonderfunktionen &amp; Fehleingaben:</strong>
+          <ul>
+            <li><strong>Zurück-Button:</strong> Falls beim Wiegen oder bei der Zieleingabe ein Fehler passiert ist, kann über den Ingame-Zurück-Button zum vorherigen Schritt zurückgekehrt werden.</li>
+            <li><strong>Spieler entfernen:</strong> Sollte ein Spieler während einer laufenden Runde aussteigen müssen, kann er direkt über das Spielermenü aus dem laufenden Spiel entfernt werden.</li>
+          </ul>
+        </li>
+        <li>
           <strong>Rundenauswertung:</strong>
           <ul>
             <li>Die Person mit der größten Abweichung trinkt einen Strafschluck, die präziseste Person darf einen Schluck verteilen.</li>
@@ -604,9 +665,31 @@
         Die Stärke der Items, ihre Wahrscheinlichkeit und Verteilung können direkt in der App eingesehen und bearbeitet werden.
       </p>
 
+      <h2 id="achievements">Achievements / Erfolge</h2>
+      <p>
+        In Version 1.20 wurde ein <strong>Achievements-System</strong> eingeführt. Spieler können während der Partien Trophäen in Bronze, Silber und Gold für besondere Leistungen, Knallhart-Präzision oder seltsame Zufälle freischalten.
+      </p>
+      <p>
+        Zu den freischaltbaren Erfolgen gehören unter anderem:
+      </p>
+      <ul>
+        <li><strong>Bäcker:</strong> Schaffe 2 oder mehr Bagels in einem einzigen Spiel.</li>
+        <li><strong>Der Frühe Vogel:</strong> Gewinne ein Spiel zwischen 6.00 Uhr und 12.00 Uhr.</li>
+        <li><strong>Ungut Konstant:</strong> Habe in einem Spiel immer einen Fehler zwischen 20g und 30g.</li>
+        <li><strong>NICE!:</strong> Beende das Spiel mit genau 69g Gesamtfehler.</li>
+        <li><strong>König des Wiegens:</strong> Beende das Spiel mit einem durchschnittlichen Fehler von unter 6g.</li>
+        <li><strong>Hochzeit:</strong> Habe am Ende des Spiels genau den gleichen Fehler wie ein anderer Spieler.</li>
+        <li><strong>Gott des Wiegens:</strong> Gewinne ein Spiel, in dem du zu jeder Zeit geführt hast.</li>
+        <li><strong>Thronräuber:</strong> Triff den Erstplatzierten mit einem „Blauen Hopfen“, sodass er die Führung verliert.</li>
+        <li><strong>Comeback:</strong> Sei nach der ersten Runde Letzter, aber gewinne das Spiel.</li>
+      </ul>
+
       <h2 id="ergebnis">Ergebnis</h2>
       <p>
-        Nach dem Spiel wird der Endstand angezeigt. Hier kann man zwischen vier Wertungen wählen:
+        Nach dem Spiel wird der Endstand mit einer Gewinner-Animation präsentiert. Zusätzlich steht ein <strong>interaktiver Auswertungs-Graph</strong> zur Verfügung, in dem der Fehlerverlauf einzelner Spieler nach Runden nachvollzogen werden kann. Spieler können im Graph gezielt ein- und ausgeblendet und verschiedene Wertungs-Metriken ausgewählt werden.
+      </p>
+      <p>
+        Bei der Gesamtwertung kann zwischen vier Wertungen gewählt werden:
       </p>
       <div class="ranking-modes">
         <div class="ranking-mode" data-mode="Gesamt">
@@ -653,13 +736,13 @@
 
       <h2 id="andere-optionen">Andere Optionen</h2>
       <ul>
+        <li><strong>Quick-Start-Guide &amp; UI-Tipps:</strong> Über den Quick-Start-Guide (Schnellanleitung) in den Optionen oder dem Hilfesymbol kann jederzeit eine 3-Schritte-Kurzanleitung aufgerufen werden. Die interaktiven UI-Tipps auf den Spielbildschirmen lassen sich in den Optionen bei Bedarf ein- oder ausblenden.</li>
         <li><strong>Bluetooth:</strong> Einstellungen zur Kopplung (siehe Kapitel <a href="#waage-einrichten">Waage einrichten</a>).</li>
         <li><strong>Spiel:</strong> Hier kannst du einstellen, ob der Bagel-Jingle abgespielt werden soll und ob die Spieler entsprechend ihrer Platzierung sortiert werden sollen (es kann sinnvoll sein, die Start- bzw. Sitzreihenfolge beizubehalten, wenn man die Gewichte manuell eingibt).</li>
         <li><strong>Items:</strong> Hier kannst du die Eigenschaften der Items bearbeiten.</li>
         <li><strong>Allgemein:</strong> Hier kannst du einstellen, ob das Handy vibrieren soll, wenn ein NFC-Chip erkannt wird, und ob die Warnung bei jedem App-Start angezeigt werden soll. Zudem kannst du einen lokalen Ordner auswählen, in dem Videos gespeichert sind, die beim Bagel-Jingle abgespielt werden sollen (standardmäßig ist ein einziges Video intern hinterlegt).</li>
       </ul>
     </section>
-
     <!-- 3. Hardware -->
     <section id="hardware">
       <h1 class="section-h1">Hardware</h1>
