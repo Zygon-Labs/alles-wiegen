@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alles Wiegen (Weigh Everything) – Documentation</title>
+  <link rel="alternate" hreflang="de" href="index.html" />
+  <link rel="alternate" hreflang="en" href="en.html" />
+  <link rel="alternate" hreflang="es" href="es.html" />
+  
+  <!-- AstroPaper Typography: IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* AstroPaper Color Variables (Light & Dark Mode) */
+    :root,
+    html[data-theme="light"] {
+      --color-fill: #fbfbfb;
+      --color-text-base: #282728;
+      --color-accent: #006cac;
+      --color-card: #e6e6e6;
+      --color-card-muted: #cccccc;
+      --color-border: #ece9e9;
+    }
+    .doc-image {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 1.25rem 0;
+      border: 1px dashed var(--color-border);
+      border-radius: 4px;
+    }
+
+    html[data-theme="dark"] {
+      --color-fill: #212737;
+      --color-text-base: #eaedf3;
+      --color-accent: #ff6b01;
+      --color-card: #343f60;
+      --color-card-muted: #8a3302;
+      --color-border: #ab4b08;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'IBM Plex Mono', monospace;
+      background-color: var(--color-fill);
+      color: var(--color-text-base);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    body {
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 0 1.25rem 4rem 1.25rem;
+      line-height: 1.75;
+      font-size: 1rem;
+    }
+
+    /* Header & Navigation */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.75rem 0;
+      border-bottom: 1px dashed var(--color-border);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .site-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--color-text-base);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .nav-actions a {
+      color: var(--color-text-base);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .nav-actions a:hover {
+      color: var(--color-accent);
+    }
+
+    .lang-switch {
+      font-size: 0.85rem;
+      border-left: 1px dashed var(--color-border);
+      padding-left: 1rem;
+    }
+
+    .lang-switch strong {
+      color: var(--color-accent);
+    }
+
+    /* Theme Toggle Button */
+    #theme-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--color-text-base);
+      display: flex;
+      align-items: center;
+      padding: 0.25rem;
+    }
+
+    #theme-btn:hover {
+      color: var(--color-accent);
+    }
+
+    /* Hero / Title Area */
+    .hero {
+      padding: 2.5rem 0 2rem 0;
+      border-bottom: 1px dashed var(--color-border);
+    }
+
+    .hero h1 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--color-accent);
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      opacity: 0.85;
+    }
+
+    /* Table of Contents */
+    .toc-box {
+      margin: 2rem 0;
+      padding: 1.25rem 1.5rem;
+      border: 1px dashed var(--color-border);
+      background-color: rgba(128, 128, 128, 0.04);
+      border-radius: 4px;
+    }
+
+    .toc-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin-left: 0;
+    }
+
+    .toc-list li {
+      margin: 0.3rem 0;
+    }
+
+    .toc-list a {
+      color: var(--color-text-base);
+      text-decoration: none;
+      border-bottom: 1px dashed transparent;
+    }
+
+    .toc-list a:hover {
+      color: var(--color-accent);
+      border-bottom-color: var(--color-accent);
+    }
+
+    .toc-lvl-1 { font-weight: 600; margin-top: 0.5rem !important; }
+    .toc-lvl-2 { padding-left: 1.25rem; font-size: 0.95rem; }
+    .toc-lvl-3 { padding-left: 2.5rem; font-size: 0.9rem; opacity: 0.85; }
+
+    /* Headings & Content */
+    section {
+      padding: 2rem 0;
+      border-bottom: 1px dashed var(--color-border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h1.section-h1 {
+      font-size: 1.75rem;
+      color: var(--color-accent);
+      margin-bottom: 1rem;
+      scroll-margin-top: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      scroll-margin-top: 1.5rem;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--color-accent);
+      scroll-margin-top: 1.5rem;
+    }
+
+    h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      scroll-margin-top: 1.5rem;
+    }
+
+    h1.section-h1::before, h2::before, h3::before {
+      content: "# ";
+      color: var(--color-accent);
+      opacity: 0.6;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    ul, ol {
+      margin-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    li > ul, li > ol {
+      margin-top: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    a {
+      color: var(--color-accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      opacity: 0.8;
+    }
+
+    /* Tables Styling */
+    .table-wrapper {
+      margin: 1.5rem 0;
+      overflow-x: auto;
+      border: 1px dashed var(--color-border);
+      border-radius: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    thead {
+      background-color: rgba(128, 128, 128, 0.08);
+      border-bottom: 1px dashed var(--color-border);
+    }
+
+    th {
+      padding: 0.75rem 1rem;
+      font-weight: 700;
+      color: var(--color-accent);
+      border-right: 1px dashed var(--color-border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px dashed var(--color-border);
+      border-right: 1px dashed var(--color-border);
+      vertical-align: top;
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: rgba(128, 128, 128, 0.04);
+    }
+
+    /* Ranking Grid */
+    .ranking-modes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .ranking-mode {
+      padding: 1rem 1.25rem;
+      border: 1px dashed var(--color-border);
+      background-color: rgba(128, 128, 128, 0.04);
+      border-radius: 4px;
+    }
+
+    .ranking-mode h4 {
+      margin-top: 0;
+      color: var(--color-accent);
+    }
+
+    .ranking-mode p {
+      margin-bottom: 0;
+      font-size: 0.9rem;
+    }
+
+    /* Media Placeholder */
+    .media-placeholder {
+      border: 1px dashed var(--color-accent);
+      padding: 1.5rem;
+      text-align: center;
+      margin: 1.25rem 0;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      opacity: 0.85;
+      background-color: rgba(128, 128, 128, 0.03);
+    }
+
+    /* Note Box */
+    .note-box {
+      border-left: 3px solid var(--color-accent);
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      background-color: rgba(128, 128, 128, 0.04);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px dashed var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    footer a {
+      color: var(--color-accent);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <a href="#" class="site-title">Alles Wiegen</a>
+    <div class="nav-actions">
+      <a href="#summary">Docs</a>
+      <a href="#hardware">Hardware</a>
+      <span class="lang-switch">
+        <a href="index.html">DE</a> | <strong>EN</strong> | <a href="es.html">ES</a>
+      </span>
+      <button id="theme-btn" aria-label="Toggle theme" title="Toggle Light/Dark Mode">
+        <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <h1>Bier-Wiegen / Alles-Wiegen</h1>
+    <p>The app is currently in closed alpha testing. It is scheduled for release on the Google Play Store in mid-December 2026 and will be linked here accordingly.</p>
+  </div>
+
+  <!-- Table of Contents -->
+  <nav class="toc-box" aria-label="Table of Contents">
+    <span class="toc-title">Table of Contents</span>
+    <ul class="toc-list">
+      <li class="toc-lvl-1"><a href="#summary">Summary</a></li>
+      <li class="toc-lvl-2"><a href="#features">Key Features</a></li>
+      <li class="toc-lvl-2"><a href="#versions">Version History</a></li>
+      <li class="toc-lvl-1"><a href="#app-usage">App Usage</a></li>
+      <li class="toc-lvl-2"><a href="#scale-setup">Setting Up the Scale</a></li>
+      <li class="toc-lvl-2"><a href="#in-game">In-Game</a></li>
+      <li class="toc-lvl-3"><a href="#standard-game">Standard Game</a></li>
+      <li class="toc-lvl-3"><a href="#bagel">Bagel</a></li>
+      <li class="toc-lvl-3"><a href="#items-mode">Items Mode</a></li>
+      <li class="toc-lvl-2"><a href="#achievements">Achievements</a></li>
+      <li class="toc-lvl-2"><a href="#results">Results</a></li>
+      <li class="toc-lvl-3"><a href="#leaderboard">Leaderboard</a></li>
+      <li class="toc-lvl-3"><a href="#events">Events</a></li>
+      <li class="toc-lvl-2"><a href="#edit-results">Editing Results</a></li>
+      <li class="toc-lvl-3"><a href="#share-results">Sharing Results</a></li>
+      <li class="toc-lvl-2"><a href="#other-options">Other Options</a></li>
+      <li class="toc-lvl-1"><a href="#hardware">Hardware</a></li>
+      <li class="toc-lvl-2"><a href="#description">Description</a></li>
+      <li class="toc-lvl-2"><a href="#the-box">The Box</a></li>
+      <li class="toc-lvl-2"><a href="#the-badges">The Badges</a></li>
+      <li class="toc-lvl-3"><a href="#images">Images</a></li>
+      <li class="toc-lvl-3"><a href="#bands">Elastic Bands</a></li>
+      <li class="toc-lvl-3"><a href="#suction-cups">Suction Cups</a></li>
+      <li class="toc-lvl-1"><a href="#privacy">Privacy Policy</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- 1. Summary -->
+    <section id="summary">
+      <h1 class="section-h1">Summary</h1>
+      <p>
+        What is <strong>Alles Wiegen</strong> (Weigh Everything)? It originally started as a drinking game called “Bier Wiegen” (Weighing Beer), but evolved into “Alles Wiegen”. 
+        We have already played with beer, wine, water, and even pickles (now a festival staple) – weigh whatever you want.
+      </p>
+
+      <h2 id="features">Key Features</h2>
+      <p>
+        The app lets you play the game with minimal effort on your part:
+      </p>
+      <ul>
+        <li><strong>Bluetooth Scale:</strong> Measurements are automatically transmitted to your smartphone.</li>
+        <li><strong>NFC Chips:</strong> Drinks are assigned to each player via an NFC chip attached to the cup/bottle. Chips can be customized with different badges.</li>
+        <li><strong>Landscape Mode:</strong> In landscape orientation, UI elements automatically rearrange so you can cast the game to a <strong>TV screen</strong> or projector for everyone to see clearly.</li>
+        <li><strong>Local Server:</strong> Alternatively or additionally, a local server can be started so every player can view all relevant stats directly on their own phone (all devices must be on the same Wi-Fi or hotspot).</li>
+        <li><strong>Leaderboard &amp; Events:</strong> Results are tracked in an all-time leaderboard. You can also create dedicated events to crown, for example, a festival champion.</li>
+        <li><strong>Data Transfer:</strong> Since game data is stored locally only, you can either always use the same phone or transfer individual games via <strong>QR code</strong> or in bulk via <strong>CSV import/export</strong>.</li>
+      </ul>
+
+      <h2 id="versions">Version History</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Version</th>
+              <th>Changes &amp; New Features</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Version 1.20</strong></td>
+              <td>
+                <ul>
+                  <li>Introduced Achievements system (Bronze, Silver &amp; Gold trophies)</li>
+                  <li>Players can now be removed during an ongoing game</li>
+                  <li>Post-game evaluation graph with new scoring metrics &amp; player filter</li>
+                  <li>Bagel video streaming via local web server &amp; Bagel-on-Bagel video</li>
+                  <li>Protection against game-breaking repeated back-navigation</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Version 1.19</strong></td>
+              <td>
+                <ul>
+                  <li>Added Quick-Start Guide</li>
+                  <li>Added Undo / Back function during active gameplay</li>
+                  <li>Overhauled &amp; stabilized the local web server</li>
+                  <li>Fixed a bug with item distribution</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Version 1.18</strong></td>
+              <td>
+                <ul>
+                  <li>Visual overhaul of weighing phases &amp; score descriptions</li>
+                  <li>Restricted target value input to whole numbers (integers)</li>
+                  <li>UI tips/hints can now be toggled on or off in settings</li>
+                  <li>Added winner animation at the end of a game</li>
+                  <li>Sorting preferences now persist across app restarts</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Version 1.17</strong></td>
+              <td>
+                <ul>
+                  <li>Initial release for closed testing</li>
+                  <li>Incorporated tester feedback &amp; fixed graphical bugs</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Version 1.16</strong></td>
+              <td>
+                <ul>
+                  <li>Active scanning for nearby Bluetooth scales</li>
+                  <li>Updated webhook &amp; server HTML</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Version 1.15</strong></td>
+              <td>
+                <ul>
+                  <li>Added local server for multi-phone usage</li>
+                  <li>Adjusted color palette</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Version 1.14</strong></td>
+              <td>
+                <ul>
+                  <li>New item logos and customizable items</li>
+                  <li>Improved score readability in Dark Mode</li>
+                  <li>Added welcome message at game start</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Version 1.13</strong></td>
+              <td>
+                <ul>
+                  <li>Added item info and scoring calculation details to options</li>
+                  <li>Prevented the 1st place player from receiving a “Blue Hop” (Blue Shell equivalent)</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Version 1.12</strong></td>
+              <td>
+                <ul>
+                  <li>Introduced patch notes</li>
+                  <li>Added Items Mode</li>
+                  <li>Improved game transfer behavior (CSV / QR)</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Version 1.0.0</strong></td>
+              <td>
+                <ul>
+                  <li>First functional version</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. App Usage -->
+    <section id="app-usage">
+      <h1 class="section-h1">App Usage</h1>
+      <p>
+        Below is an explanation of how to set up the Bluetooth scale and how the different game modes work. 
+        The app is designed to be used with a compatible Bluetooth scale and NFC chips, though you can also:
+      </p>
+      <ul>
+        <li>use a regular kitchen scale and enter the weights manually, or</li>
+        <li>use only the Bluetooth scale without NFC chips (differences in workflow are explained below).</li>
+      </ul>
+
+      <h2 id="scale-setup">Setting Up the Scale</h2>
+      <p>
+        To use the scale's Bluetooth features, pair your scale directly inside the app:
+      </p>
+      <ul>
+        <li><strong>In-App Bluetooth Scan:</strong> Go to <em>Bluetooth</em> in the options menu. Use the built-in scan feature to search for, select, and pair nearby Bluetooth scales (external apps like “nRF Connect” are generally no longer needed).</li>
+        <li><strong>Manual MAC Address Entry:</strong> Alternatively, enter your scale's MAC address manually (e.g., <code>FF:03:00:6A:F5:06</code>). <em>Service UUID</em> and <em>Characteristic UUID</em> usually remain unchanged.</li>
+        <li><strong>Save &amp; Manage:</strong> Entering the MAC address is only required once. If you and your friends use multiple scales, you can name, save, and load them individually.</li>
+      </ul>
+      <p>A list of compatible scales can be found in the <a href="#hardware">Hardware</a> chapter.</p>
+
+      <h2 id="in-game">In-Game</h2>
+      <p>
+        If you are using a Bluetooth scale, tap <em>“Connect”</em> – a successful connection will be indicated on screen. 
+        Two game modes are currently supported: <strong>Standard Mode</strong> and <strong>Items Mode</strong>.
+      </p>
+
+      <h3 id="standard-game">Standard Game</h3>
+
+      <h4>I. Player Setup &amp; Starting Weight</h4>
+      <ul>
+        <li>
+          <strong>Add Players:</strong> Enter the names of all participants or restore them from previous rounds via <em>“Load Last”</em>.
+        </li>
+        <li>
+          <strong>Set Special Rule:</strong> Tap the gear icon to choose what happens on a pinpoint landing (0&nbsp;g deviation): either a chosen player must chug their drink (see <a href="#bagel">Bagel</a>), or everyone else takes a sip.
+        </li>
+        <li>
+          <strong>Start Weighing:</strong> Begin by tapping <em>“Weigh”</em> and record the starting weights of all drinks:
+          <img src="button.png" alt="Enter weight app view" class="doc-image" />
+          <ul>
+            <li>
+              <strong>Regular Scale:</strong> Use the input fields to manually type in the weight in grams.
+            </li>
+            <li>
+              <strong>Bluetooth Scale (without NFC):</strong> Tap button <strong>(1)</strong> to automatically capture the currently measured weight for the respective player.
+            </li>
+            <li>
+              <strong>Bluetooth Scale (with NFC):</strong>
+              <ol>
+                <li>Hold the player's NFC chip against your smartphone's NFC antenna.</li>
+                <li>Your phone will vibrate briefly (can be disabled, see <a href="#other-options">Other Options</a>) and display the chip's ID.</li>
+                <li>Place the full drink on the scale, assign the chip to the corresponding player via button <strong>(1)</strong>, and save the weight as their starting weight.</li>
+              </ol>
+            </li>
+          </ul>
+        </li>
+        <li>
+          Once all starting weights are recorded, the game can begin.
+        </li>
+      </ul>
+
+      <h4>II. Game Loop</h4>
+      <ol>
+        <li>
+          <strong>Set Round Target:</strong> The player who has drunk the most so far (in round one, the first player entered) sets the round target in grams (e.g., 50&nbsp;g).<br>
+          <em>Recommendation:</em> Choose a minimum of at least 30&nbsp;g, otherwise players receiving penalty sips will quickly run into trouble.
+        </li>
+        <li>
+          <strong>Personal Target:</strong> The system calculates an individual target for each player so everyone drinks in sync. This means players must first catch up to the person who has drunk the most, plus drink the round target.
+        </li>
+        <li>
+          <strong>Drink:</strong> Everyone tries to hit their personal target amount. You may only lift your glass to your lips <strong>once</strong> – micro-adjustments or re-sipping are not allowed.
+        </li>
+        <li>
+          <strong>Weigh New Weight:</strong> Weighing works just like at the start. With NFC chips, however, reassignment is skipped – simply scan the chip, place the drink on the scale, and the rest happens automatically.<br>
+          <strong>Important:</strong> Only scan the next drink after the previous one has been removed from the scale!
+          <ul>
+            <li>Your deviation from the personal target is shown immediately: a <strong>negative value</strong> means your sip was too small; a <strong>positive value</strong> means it was too big.</li>
+            <li>Once all weights are recorded, tap <em>“Another Round”</em> (provided everyone still has enough left in their glass) or <em>“Finish”</em> to view the final standings.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Special Functions &amp; Mistakes:</strong>
+          <ul>
+            <li><strong>Undo / Back Button:</strong> If a mistake happened during weighing or target entry, use the in-game back button to return to the previous step.</li>
+            <li><strong>Remove Player:</strong> If a player has to drop out mid-game, they can be removed directly from the active session via the player menu.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Round Evaluation:</strong>
+          <ul>
+            <li>The player with the largest deviation takes a penalty sip, while the most accurate player gets to hand out a sip.</li>
+            <li>With a deviation of just <strong>1&nbsp;g</strong>, all other players must take a penalty sip.</li>
+            <li><strong>Special Case 0&nbsp;g Deviation (“Bagel”):</strong> If enabled, the Bagel rule applies instead (see below).</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3 id="bagel">Bagel</h3>
+      <p>
+        Anyone who hits their target down to the exact gram may select another player who must finish (chug) their entire drink:
+      </p>
+      <ol>
+        <li>Select the chosen player in the app.</li>
+        <li>They get a fresh drink, weigh it in, and you tap <em>“Next”</em>.</li>
+        <li>They must then drink the new beverage down to their previous fill level (displayed on screen).</li>
+        <li>Weigh the new weight and tap <em>“Next”</em>.</li>
+      </ol>
+      <div class="note-box">
+        <p><strong>House Rule Tip:</strong> If the catch-up amount exceeds 200&nbsp;g, one intermediate weigh-in is allowed.</p>
+        <p style="margin-bottom: 0;"><strong>Note:</strong> This option can be toggled on or off at the start of a game. You can also configure the “Bagel Jingle” playback in the settings (see <a href="#other-options">Other Options</a>).</p>
+      </div>
+
+      <h3 id="items-mode">Items Mode</h3>
+      <p>
+        Items Mode follows the exact same loop as Standard Mode, except instead of handing out sips, players receive “Items” with special abilities. 
+        Item strength, drop probabilities, and distribution rules can be viewed and customized directly inside the app.
+      </p>
+
+      <h2 id="achievements">Achievements</h2>
+      <p>
+        Version 1.20 introduced an <strong>Achievements system</strong>. Players can unlock Bronze, Silver, and Gold trophies during matches for standout performances, pinpoint accuracy, or bizarre coincidences.
+      </p>
+      <p>
+        Unlockable achievements include, among others:
+      </p>
+      <ul>
+        <li><strong>Baker:</strong> Score 2 or more Bagels in a single game.</li>
+        <li><strong>The Early Bird:</strong> Win a game between 6:00 AM and 12:00 PM.</li>
+        <li><strong>Consistently Bad:</strong> Have an error between 20&nbsp;g and 30&nbsp;g in every round of a game.</li>
+        <li><strong>NICE!:</strong> Finish a game with a total error of exactly 69&nbsp;g.</li>
+        <li><strong>King of Weighing:</strong> Finish a game with an average error below 6&nbsp;g.</li>
+        <li><strong>Wedding:</strong> Finish a game with the exact same total error as another player.</li>
+        <li><strong>God of Weighing:</strong> Win a game while holding the lead from start to finish.</li>
+        <li><strong>Usurper:</strong> Hit the 1st place player with a “Blue Hop” so they lose the lead.</li>
+        <li><strong>Comeback:</strong> Be in last place after the first round, yet go on to win the game.</li>
+      </ul>
+
+      <h2 id="results">Results</h2>
+      <p>
+        At the end of a game, the final standings are presented with a winner animation. Additionally, an <strong>interactive evaluation graph</strong> lets you inspect each player's error progression round by round. Players can be toggled on/off in the chart, and different scoring metrics can be selected.
+      </p>
+      <p>
+        You can choose between four scoring modes for the overall ranking:
+      </p>
+      <div class="ranking-modes">
+        <div class="ranking-mode" data-mode="Gesamt">
+          <h4>Classic</h4>
+          <p>Standard scoring counting all sips.</p>
+        </div>
+        <div class="ranking-mode" data-mode="OhneExxer">
+          <h4>Without Bagel</h4>
+          <p>Errors caused by Bagels are ignored.</p>
+        </div>
+        <div class="ranking-mode" data-mode="OhneWorst">
+          <h4>Without Max Error</h4>
+          <p>Your single worst sip is dropped (may include a Bagel).</p>
+        </div>
+        <div class="ranking-mode" data-mode="Profi">
+          <h4>Without Bagel &amp; Max Error</h4>
+          <p>Errors from Bagels as well as your worst regular sip are ignored.</p>
+        </div>
+      </div>
+
+      <h3 id="leaderboard">Leaderboard</h3>
+      <p>
+        All matches are saved locally to generate an all-time leaderboard.
+      </p>
+
+      <h3 id="events">Events</h3>
+      <p>
+        Alongside the all-time leaderboard, you can create dedicated, time-limited “Events” – for example, for a specific festival weekend.
+      </p>
+
+      <h2 id="edit-results">Editing Results</h2>
+      <p>
+        You can edit past game results retroactively if needed.
+      </p>
+
+      <h3 id="share-results">Sharing Results</h3>
+      <p>
+        Game data is stored locally only. If you still want to maintain a shared leaderboard with friends, you have two options:
+      </p>
+      <ol>
+        <li><strong>QR Code:</strong> Transfer individual games via QR code (either right after a match or in the <em>“All Games”</em> view). Use the app's built-in QR code scanner (powered by Google Play Services, see <a href="#privacy">Privacy Policy</a>) inside the Events menu.</li>
+        <li><strong>CSV Export/Import:</strong> Export and import all games in bulk as a CSV file using the buttons in the <em>“All Games”</em> view.</li>
+      </ol>
+
+      <h2 id="other-options">Other Options</h2>
+      <ul>
+        <li><strong>Quick-Start Guide &amp; UI Tips:</strong> Access a 3-step quick guide anytime via Options or the help icon. Interactive on-screen UI hints can also be toggled on or off in Options.</li>
+        <li><strong>Bluetooth:</strong> Pairing settings (see <a href="#scale-setup">Setting Up the Scale</a>).</li>
+        <li><strong>Game:</strong> Configure whether the Bagel jingle plays and whether players are sorted by rank (keeping the initial seating order can be helpful when entering weights manually).</li>
+        <li><strong>Items:</strong> Customize item properties and probabilities.</li>
+        <li><strong>General:</strong> Toggle vibration feedback when an NFC chip is scanned and control whether the startup warning appears. You can also select a local folder containing custom videos to play during the Bagel jingle (a single default video is built in).</li>
+      </ul>
+    </section>
+
+    <!-- 3. Hardware -->
+    <section id="hardware">
+      <h1 class="section-h1">Hardware</h1>
+      <p>
+        The app works completely standalone, but using the right hardware makes the gameplay experience much smoother.
+      </p>
+
+      <h2 id="description">Description</h2>
+      <p>
+        I used the following components for my prototype. Since I have no partnerships with any manufacturers and do not use affiliate links, only the specifications are listed here so you can easily source them from any retailer you prefer. Feel free to build your own variations.
+      </p>
+      <div class="note-box">
+        <strong>Important Note on the Scale:</strong> Make sure to get the compatible model, as other Bluetooth scales will likely not work out of the box. If you own a different Bluetooth scale, feel free to reach out and we can try adding support for it.
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Description / Model Specification</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Wooden Box</strong></td>
+              <td>Wooden storage box with lid | 34 x 25.3 x 5.3 cm</td>
+            </tr>
+            <tr>
+              <td><strong>Elastic Band</strong></td>
+              <td>38 mm (1.5 inch) Wide Flat Elastic Waistband Tape</td>
+            </tr>
+            <tr>
+              <td><strong>Bluetooth Scale</strong></td>
+              <td>arboleaf Kitchen Scales with App and Calorie Counter USB 10 kg / 0.5 g</td>
+            </tr>
+            <tr>
+              <td><strong>Velcro Stickers</strong></td>
+              <td>20 Pairs Round Velcro Dots Self-Adhesive 40 mm Black</td>
+            </tr>
+            <tr>
+              <td><strong>NFC Chips</strong></td>
+              <td>NFC Stickers / NFC Tags On-Metal <em>(Important: Must be anti-metal / “Stick on Metal” compatible tags!)</em></td>
+            </tr>
+            <tr>
+              <td><strong>Velcro Tape</strong></td>
+              <td>Sew-on hook-and-loop tape <em>(Important: Non-adhesive!)</em></td>
+            </tr>
+            <tr>
+              <td><strong>Suction Cups</strong></td>
+              <td>Pack of 20 Suction Cups, Diameter 20 mm</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="the-box">The Box</h2>
+      <p>
+        Here is the storage box I built for the kit – feel free to use it as inspiration. 
+        Below are the assembly instructions if you want to recreate it completely or in part:
+      </p>
+      <img src="box_open.png" alt="Open storage box for Alles Wiegen with scale and badges" class="doc-image" />
+      <img src="box_zu.png" alt="Closed storage box for Alles Wiegen" class="doc-image" />
+      <ul>
+        <li>Glue the 3D-printed <a href="https://github.com/Zygon-Labs/alles-wiegen/blob/main/linke seite 2.stl" target="_blank" rel="noopener">Left Side</a> and <a href="https://github.com/Zygon-Labs/alles-wiegen/blob/main/rechteseite 2.stl" target="_blank" rel="noopener">Right Side</a> organizers into the box to store elastic bands, suction cups, and small parts securely. For the badge holders in the lid, simply use the opposite halves of the round Velcro stickers. Use the <a href="https://github.com/Zygon-Labs/alles-wiegen/blob/main/Schablone.stl" target="_blank" rel="noopener">Template (Schablone.stl)</a> to space them evenly.</li>
+        <li>To keep the scale from sliding, I drilled small recesses for its rubber feet into the wooden base using a countersink bit, with a piece of firm foam pressing down on it from the lid. I projected the <a href="https://github.com/Zygon-Labs/alles-wiegen/blob/main/Titel.png" target="_blank" rel="noopener">Title</a> onto the lid using a projector and wood-burned it with a soldering iron.</li>
+      </ul>
+
+      <h2 id="the-badges">The Badges</h2>
+      <p>
+        Badges combine an NFC chip with a custom image. While the chips are required for NFC scanning, the images are purely cosmetic.
+        <img src="badges_2.png" alt="Badges attached to beer mug and bottle" class="doc-image" />
+      </p>
+
+      <h3 id="images">Images</h3>
+      <p>
+        <strong>Description:</strong> Although purely cosmetic, picking a new badge each round to personalize your drink is half the fun. 
+        The images we use privately may be protected by copyright, so I cannot display examples here. Anything from pop culture – especially cartoons and shows from your youth – is always a hit with friends.
+      </p>
+      <div class="media-placeholder">
+        [Note: No sample images shown due to copyright reasons]
+      </div>
+      <p><strong>Instructions:</strong></p>
+      <ol>
+        <li>Prepare your chosen images on a PC (ideally circular and slightly larger than the 40&nbsp;mm Velcro dots).</li>
+        <li>Have them printed at a photo kiosk or print shop and cut them out.</li>
+        <li>Stick the images onto the adhesive side of the round Velcro dots from the parts list.</li>
+      </ol>
+
+      <h3 id="bands">Elastic Bands</h3>
+      <p>
+        <strong>Description:</strong> The elastic bands wrap around most bottles, cans, and cups to hold the NFC chip and badge. They do not work as well on very large beer steins with handles.
+      </p>
+      <img src="band.png" alt="Elastic band with NFC chip" class="doc-image" />
+      <p><strong>Instructions:</strong></p>
+      <ol>
+        <li>Cut the elastic band to approx. 25&nbsp;cm in length (briefly singe the ends with a lighter to prevent fraying).</li>
+        <li>Sew a strip of sew-on Velcro tape (make sure it is the matching counterpart to your badges) about 2.5&nbsp;cm from one end of the band.</li>
+        <li>Wrap the band slightly stretched around a standard drink can and mark the overlap (or pin it in place).</li>
+        <li>Stick the NFC chip centrally between the overlapping ends – roughly underneath the sewn-on Velcro strip.</li>
+        <li>Sew the two ends together securely (be careful not to pierce or damage the NFC chip). Done!</li>
+      </ol>
+      <div class="note-box">
+        <strong>Tip:</strong> Many festival wristbands now come with a built-in NFC chip that works as well. Simply slide the wristband tag onto a thinner elastic band and it is ready to use.
+      </div>
+
+      <h3 id="suction-cups">Suction Cups</h3>
+      <p>
+        <strong>Description:</strong> Suction cups attach the badges and NFC chips to smooth bottles, cans, and glass mugs. They do not stick well to textured plastic cups.
+      </p>
+      <img src="saugnapf.png" alt="Suction cup mount with NFC chip" class="doc-image" />
+      <p><strong>Instructions:</strong></p>
+      <ol>
+        <li>3D-print the adapter: <a href="https://github.com/Zygon-Labs/alles-wiegen/blob/main/Saugnapf.stl" target="_blank" rel="noopener">Saugnapf.stl on GitHub</a>.</li>
+        <li>Slide the purchased suction cup into the designated slot.</li>
+        <li>Stick the NFC chip and the counterpart Velcro dot onto the flat front face. Done!</li>
+      </ol>
+    </section>
+  
+    <!-- 4. Privacy Policy -->
+    <section id="privacy">
+      <h1 class="section-h1">Privacy Policy</h1>
+      <p><strong>App:</strong> AllesWiegen &bull; <strong>Last Updated:</strong> November 2026</p>
+
+      <h2>1. Data Controller</h2>
+      <p>The controller responsible for data processing in connection with this app within the meaning of the General Data Protection Regulation (GDPR) is:</p>
+      <p>
+        <strong>Leon Müller</strong><br>
+        Mittelweg 14<br>
+        93138 Lappersdorf, Germany<br>
+        Email: <a href="mailto:zygonlabs@gmx.net">zygonlabs@gmx.net</a>
+      </p>
+
+      <h2>2. Core Principle: Local Data Processing</h2>
+      <p>Protecting your privacy is our highest priority. The “AllesWiegen” app is designed so that all data you record (such as weight measurements, items, settings, and match history) is stored exclusively locally on your smartphone in an internal database.</p>
+      <p>We do not operate our own servers and have no access to the content stored in your app. Your weighing data is never transmitted to us.</p>
+
+      <h2>3. App Permissions and Interfaces</h2>
+      <p>To perform its functions, the app accesses certain hardware and system interfaces on your device:</p>
+      <ul>
+        <li>
+          <strong>Bluetooth (<code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>):</strong><br>
+          Used exclusively to establish a direct, local connection to compatible Bluetooth scales or peripheral devices and receive weight readings. No location tracking via Bluetooth takes place. <em>(Note: On older Android versions below Android 12, the operating system technically requires location permission for Bluetooth device discovery; however, location data is neither collected nor processed by the app.)</em>
+        </li>
+        <li>
+          <strong>NFC (<code>NFC</code>):</strong><br>
+          Used to read or write NFC tags directly on the device. Processing occurs purely locally on your smartphone.
+        </li>
+        <li>
+          <strong>Local Network / Wi-Fi &amp; Webhooks (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code>):</strong><br>
+          The app allows you to host a local server or use webhooks to communicate directly with other devices or systems (such as other smartphones or local computers) on your local network (Wi-Fi).
+          <ul>
+            <li>This communication takes place exclusively directly between your smartphone and the local target devices.</li>
+            <li>No data is transmitted to us during this process.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Camera / Barcode &amp; QR Code Scanner:</strong><br>
+          For scanning barcodes and QR codes, the Google Play Services Code Scanner (Google ML Kit) is used (see Section 4).
+        </li>
+      </ul>
+
+      <h2>4. Use of Third-Party Services (Google Play Store &amp; Google Play Services)</h2>
+      <p>For app distribution as well as barcode and QR code recognition, the app uses services provided by Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland:</p>
+      <ul>
+        <li>
+          <strong>Google Play Services Code Scanner (ML Kit):</strong><br>
+          The Google ML Kit SDK is used to scan codes. The actual scanning process and camera image analysis take place completely locally on your device. No camera images or scanned barcode contents are transmitted to Google. As part of providing and updating the scan module, Google collects technical diagnostic and performance data (such as successful model downloads, crash reports, app package name, Android version, and a pseudonymous installation ID).
+        </li>
+        <li>
+          <strong>Google Play Store &amp; Android Vitals:</strong><br>
+          When downloading, updating, or running the app via the Google Play Store, Google independently processes technical usage and diagnostic data (such as installation status, device model, Android version, and anonymized crash and performance reports via Android Vitals) to ensure the stability and security of app distribution.
+        </li>
+        <li>
+          <strong>Legal Basis:</strong><br>
+          Usage is based on our legitimate interest in providing the app and its scanning functionality reliably, securely, and efficiently (Art. 6(1)(f) GDPR).
+        </li>
+      </ul>
+      <p>For more information on Google's privacy practices, please see Google's Privacy Policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a></p>
+
+      <h2>5. Operating System Backups (Android Auto-Backup)</h2>
+      <p>If you have enabled automatic device backup in your Android system settings (e.g., via Google One / Google Drive), local app data (including the database) is automatically and encryptedly backed up by the operating system to your personal Google account. This backup is governed by your Google account settings; we have no access to these backups. You can disable this feature at any time in your Android system settings.</p>
+
+      <h2>6. Storage Duration and Deletion of Your Data</h2>
+      <p>Since all app data is stored locally on your device, you have full control over its retention period. You can delete your data at any time within the app, clear the app storage via your Android system settings, or completely remove all data by uninstalling the app.</p>
+
+      <h2>7. Your Rights as a Data Subject</h2>
+      <p>Under the GDPR, insofar as personal data is processed, you have the following rights vis-à-vis the controller:</p>
+      <ul>
+        <li>Right of access (Art. 15 GDPR)</li>
+        <li>Right to rectification (Art. 16 GDPR)</li>
+        <li>Right to erasure (Art. 17 GDPR)</li>
+        <li>Right to restriction of processing (Art. 18 GDPR)</li>
+        <li>Right to data portability (Art. 20 GDPR)</li>
+        <li>Right to object to processing (Art. 21 GDPR)</li>
+      </ul>
+      <p>You also have the right to lodge a complaint with a data protection supervisory authority regarding the processing of your personal data (Art. 77 GDPR).</p>
+
+      <h2>8. Hosting of This Website (GitHub Pages)</h2>
+      <p>This privacy policy is hosted via GitHub Pages (GitHub Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA). When you visit this website, GitHub technically collects connection data (such as your IP address) in server log files to ensure the security and delivery of the site (Art. 6(1)(f) GDPR). Further details can be found in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>.</p>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <span>Alles Wiegen &copy; 2026</span>
+    <a href="#">Back to top ↑</a>
+  </footer>
+
+  <!-- Light / Dark Mode Script -->
+  <script>
+    const themeBtn = document.getElementById('theme-btn');
+    const sunIcon = document.getElementById('sun-icon');
+    const moonIcon = document.getElementById('moon-icon');
+    const htmlEl = document.documentElement;
+
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    
+    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+      setTheme('dark');
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const currentTheme = htmlEl.getAttribute('data-theme');
+      setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    });
+
+    function setTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      if (theme === 'dark') {
+        sunIcon.style.display = 'block';
+        moonIcon.style.display = 'none';
+      } else {
+        sunIcon.style.display = 'none';
+        moonIcon.style.display = 'block';
+      }
+    }
+  </script>
+
+</body>
+</html>
