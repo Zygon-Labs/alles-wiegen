@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alles Wiegen – Dokumentation</title>
+  <link rel="alternate" hreflang="de" href="index.html" />
+  <link rel="alternate" hreflang="en" href="en.html" />
+  <link rel="alternate" hreflang="es" href="es.html" />
   
   <!-- AstroPaper Typografie: IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,7 +57,7 @@
     }
 
     body {
-      max-width: 48rem; /* 768px - typische AstroPaper Lesebreite */
+      max-width: 48rem;
       margin: 0 auto;
       padding: 0 1.25rem 4rem 1.25rem;
       line-height: 1.75;
@@ -68,6 +71,8 @@
       align-items: center;
       padding: 1.75rem 0;
       border-bottom: 1px dashed var(--color-border);
+      flex-wrap: wrap;
+      gap: 1rem;
     }
 
     .site-title {
@@ -91,6 +96,16 @@
     }
 
     .nav-actions a:hover {
+      color: var(--color-accent);
+    }
+
+    .lang-switch {
+      font-size: 0.85rem;
+      border-left: 1px dashed var(--color-border);
+      padding-left: 1rem;
+    }
+
+    .lang-switch strong {
       color: var(--color-accent);
     }
 
@@ -127,7 +142,7 @@
       opacity: 0.85;
     }
 
-    /* Inhaltsverzeichnis (AstroPaper Box-Look) */
+    /* Inhaltsverzeichnis */
     .toc-box {
       margin: 2rem 0;
       padding: 1.25rem 1.5rem;
@@ -145,6 +160,7 @@
 
     .toc-list {
       list-style: none;
+      margin-left: 0;
     }
 
     .toc-list li {
@@ -207,7 +223,6 @@
       scroll-margin-top: 1.5rem;
     }
 
-    /* Anker-Symbol vor Überschriften (typisch AstroPaper) */
     h1.section-h1::before, h2::before, h3::before {
       content: "# ";
       color: var(--color-accent);
@@ -242,7 +257,7 @@
       opacity: 0.8;
     }
 
-    /* Tabellen Styling im AstroPaper Look */
+    /* Tabellen Styling */
     .table-wrapper {
       margin: 1.5rem 0;
       overflow-x: auto;
@@ -360,7 +375,9 @@
     <div class="nav-actions">
       <a href="#zusammenfassung">Doku</a>
       <a href="#hardware">Hardware</a>
-      <!-- GitHub Link anpassen -->
+      <span class="lang-switch">
+        <strong>DE</strong> | <a href="en.html">EN</a> | <a href="es.html">ES</a>
+      </span>
       <button id="theme-btn" aria-label="Theme wechseln" title="Light/Dark Mode umschalten">
         <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
         <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -371,7 +388,7 @@
   <!-- Titelbereich -->
   <div class="hero">
     <h1>Bier-Wiegen / Alles-Wiegen</h1>
-    <p>Die befindet sich aktuell noch im geschlossenen Alpha Test, sie ist planmäßig ab Mitte Dezember 2026 im Play Store verfügbar und wird dann auch entsprechend hier verlinkt</p>
+    <p>Die App befindet sich aktuell noch im geschlossenen Alpha-Test. Sie ist planmäßig ab Mitte Dezember 2026 im Play Store verfügbar und wird dann auch entsprechend hier verlinkt.</p>
   </div>
 
   <!-- Inhaltsverzeichnis -->
@@ -743,6 +760,7 @@
         <li><strong>Allgemein:</strong> Hier kannst du einstellen, ob das Handy vibrieren soll, wenn ein NFC-Chip erkannt wird, und ob die Warnung bei jedem App-Start angezeigt werden soll. Zudem kannst du einen lokalen Ordner auswählen, in dem Videos gespeichert sind, die beim Bagel-Jingle abgespielt werden sollen (standardmäßig ist ein einziges Video intern hinterlegt).</li>
       </ul>
     </section>
+
     <!-- 3. Hardware -->
     <section id="hardware">
       <h1 class="section-h1">Hardware</h1>
@@ -752,7 +770,7 @@
 
       <h2 id="beschreibung">Beschreibung</h2>
       <p>
-        Die folgenden Komponenten habe ich für die hier beschriebene Bauanleitung verwendet (Die folgenden Komponenten habe ich für meinen Prototyp verwendet. Da ich keinerlei Kooperationen mit den Herstellern habe und keine Affiliate-Links nutze, sind hier nur die Spezifikationen aufgeführt – damit findest du die Teile problemlos bei einem Händler deiner Wahl.). Du kannst natürlich auch eigene Varianten erschaffen.
+        Die folgenden Komponenten habe ich für meinen Prototyp verwendet. Da ich keinerlei Kooperationen mit den Herstellern habe und keine Affiliate-Links nutze, sind hier nur die Spezifikationen aufgeführt – damit findest du die Teile problemlos bei einem Händler deiner Wahl. Du kannst natürlich auch eigene Varianten erschaffen.
       </p>
       <div class="note-box">
         <strong>Wichtig bei der Waage:</strong> Achte darauf, das kompatible Modell zu nehmen, da andere Bluetooth-Waagen vermutlich nicht unterstützt werden. Falls du eine andere Bluetooth-Waage hast, kontaktiere mich gerne und wir können versuchen, eine App-Unterstützung zu implementieren.
@@ -769,7 +787,7 @@
           <tbody>
             <tr>
               <td><strong>Holzbox</strong></td>
-              <td>Holzbox mit Deckel| 34 x 25.3 x 5.3 cm</td>
+              <td>Holzbox mit Deckel | 34 x 25.3 x 5.3 cm</td>
             </tr>
             <tr>
               <td><strong>Gummiband</strong></td>
@@ -777,7 +795,7 @@
             </tr>
             <tr>
               <td><strong>Bluetooth-Waage</strong></td>
-              <td>arboleaf Kitchen Scales with App and Calorie Counter USB 10 kg / 0.5 g </td>
+              <td>arboleaf Kitchen Scales with App and Calorie Counter USB 10 kg / 0.5 g</td>
             </tr>
             <tr>
               <td><strong>Sticker</strong></td>
@@ -805,20 +823,16 @@
         Im Folgenden beschreibe ich den Zusammenbau, falls ihr sie komplett oder in Teilen nachbauen wollt:
       </p>
       <img src="box_open.png" alt="Aufbewahrungsbox für Alles Wiegen mit Waage und Badges" class="doc-image" />
-      <img src="box_zu.png" alt="Aufbewahrungsbox für Alles Wiegen mit Waage und Badges" class="doc-image" />
+      <img src="box_zu.png" alt="Geschlossene Aufbewahrungsbox für Alles Wiegen" class="doc-image" />
       <ul>
-        <li>Klebt die 3D gedruckten <a href="https://github.com/Zygon-Labs/alles-wiegen/blob/main/linke seite 2.stl" target="_blank" rel="noopener">Linke Seite</a> und <a href="https://github.com/Zygon-Labs/alles-wiegen/blob/main/rechteseite 2.stl" target="_blank" rel="noopener">Rechte Seite</a>  
-           in die Box, damit Bänder, Saugnäpfe und anderer Kleinkram sicher verstaut sind. Für die Badge Halterung nehmt einfach das Gegenstück der Klett-Sticker. Mit Hilfe der <a href="https://github.com/Zygon-Labs/alles-wiegen/blob/main/Schablone.stl" target="_blank" rel="noopener">Schablone</a> könnt ihr die Kleber gleichmäig verteilen.</li>
-        Um die Waage zu fixieren habe ich für die "Füße" kleine Vertiefungen mit einem Versenker in den Holzboden gebohrt und von oben drück ein Stück harter Schaumstoff daruaf. <a href="https://github.com/Zygon-Labs/alles-wiegen/blob/main/Titel.png" target="_blank" rel="noopener">Titel</a> habe ich erst mit einem Beamer projeziert und dann mit einem Lötkolben nachgezogen.
-        
-        
-  
+        <li>Klebt die 3D-gedruckten Teile <a href="https://github.com/Zygon-Labs/alles-wiegen/blob/main/linke seite 2.stl" target="_blank" rel="noopener">Linke Seite</a> und <a href="https://github.com/Zygon-Labs/alles-wiegen/blob/main/rechteseite 2.stl" target="_blank" rel="noopener">Rechte Seite</a> in die Box, damit Bänder, Saugnäpfe und anderer Kleinkram sicher verstaut sind. Für die Badge-Halterung nehmt einfach das Gegenstück der Klett-Sticker. Mit Hilfe der <a href="https://github.com/Zygon-Labs/alles-wiegen/blob/main/Schablone.stl" target="_blank" rel="noopener">Schablone</a> könnt ihr die Kleber gleichmäßig verteilen.</li>
+        <li>Um die Waage zu fixieren, habe ich für die „Füße“ kleine Vertiefungen mit einem Versenker in den Holzboden gebohrt und von oben drückt ein Stück harter Schaumstoff darauf. Den <a href="https://github.com/Zygon-Labs/alles-wiegen/blob/main/Titel.png" target="_blank" rel="noopener">Titel</a> habe ich erst mit einem Beamer projiziert und dann mit einem Lötkolben nachgezogen.</li>
       </ul>
 
       <h2 id="die-badges">Die Badges</h2>
       <p>
         Die Badges sind die Kombination aus NFC-Chip und einem Bild. Während die Chips notwendig für die NFC-Funktionen sind, sind die Bilder rein kosmetisch.
-        <img src="badges_2.png" alt="Die Badges and Krug und Flasche" class="doc-image" />
+        <img src="badges_2.png" alt="Die Badges an Krug und Flasche" class="doc-image" />
       </p>
 
       <h3 id="bilder">Bilder</h3>
@@ -866,86 +880,87 @@
       </ol>
     </section>
   
-    <h2 id="daten">Datenschutz</h2>
+    <section id="daten">
+      <h1 class="section-h1">Datenschutz</h1>
       <p><strong>App:</strong> AllesWiegen &bull; <strong>Stand:</strong> November 2026</p>
 
-<h2>1. Verantwortlicher</h2>
-<p>Verantwortlich für die Datenverarbeitung im Zusammenhang mit dieser App im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:</p>
-<p>
-  <strong>Leon Müller</strong><br>
-  Mittelweg 14<br>
-  93138 Lappersdorf<br>
-  E-Mail: <a href="mailto:zygonlabs@gmx.net">zygonlabs@gmx.net</a>
-</p>
+      <h2>1. Verantwortlicher</h2>
+      <p>Verantwortlich für die Datenverarbeitung im Zusammenhang mit dieser App im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:</p>
+      <p>
+        <strong>Leon Müller</strong><br>
+        Mittelweg 14<br>
+        93138 Lappersdorf<br>
+        E-Mail: <a href="mailto:zygonlabs@gmx.net">zygonlabs@gmx.net</a>
+      </p>
 
-<h2>2. Grundsatz: Lokale Datenverarbeitung</h2>
-<p>Der Schutz Ihrer Daten hat für uns höchste Priorität. Die App „AllesWiegen“ ist so konzipiert, dass alle von Ihnen erfassten Daten (z.&nbsp;B. Wiegedaten, Artikel, Einstellungen und Verläufe) ausschließlich lokal auf Ihrem Smartphone in einer internen Datenbank gespeichert werden.</p>
-<p>Wir betreiben keine eigenen Server und haben keinen Zugriff auf Ihre in der App gespeicherten Inhalte. Eine Übermittlung Ihrer Wiegedaten an uns findet nicht statt.</p>
+      <h2>2. Grundsatz: Lokale Datenverarbeitung</h2>
+      <p>Der Schutz Ihrer Daten hat für uns höchste Priorität. Die App „AllesWiegen“ ist so konzipiert, dass alle von Ihnen erfassten Daten (z.&nbsp;B. Wiegedaten, Artikel, Einstellungen und Verläufe) ausschließlich lokal auf Ihrem Smartphone in einer internen Datenbank gespeichert werden.</p>
+      <p>Wir betreiben keine eigenen Server und haben keinen Zugriff auf Ihre in der App gespeicherten Inhalte. Eine Übermittlung Ihrer Wiegedaten an uns findet nicht statt.</p>
 
-<h2>3. Zugriffsrechte und Schnittstellen der App</h2>
-<p>Damit die App ihre Funktionen erfüllen kann, greift sie auf bestimmte Hardware- und Systemschnittstellen Ihres Geräts zu:</p>
-<ul>
-  <li>
-    <strong>Bluetooth (<code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>):</strong><br>
-    Wird ausschließlich dazu verwendet, eine direkte, lokale Verbindung zu kompatiblen Bluetooth-Waagen oder Peripheriegeräten herzustellen und Messwerte zu empfangen. Es findet ausdrücklich keine Standortbestimmung über Bluetooth statt. <em>(Hinweis: Auf älteren Android-Versionen unter Android 12 erfordert das Betriebssystem technisch bedingt die Standortberechtigung für die Bluetooth-Gerätesuche; Standortdaten werden von der App jedoch weder erhoben noch verarbeitet.)</em>
-  </li>
-  <li>
-    <strong>NFC (<code>NFC</code>):</strong><br>
-    Wird genutzt, um NFC-Tags direkt am Gerät auszulesen oder zu beschreiben. Die Verarbeitung erfolgt rein lokal auf dem Gerät.
-  </li>
-  <li>
-    <strong>Lokales Netzwerk / WLAN &amp; Webhooks (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code>):</strong><br>
-    Die App bietet die Möglichkeit, einen lokalen Server bereitzustellen bzw. Webhooks zu nutzen, um im lokalen Netzwerk (WLAN) direkt mit anderen Geräten oder Systemen (z.&nbsp;B. anderen Smartphones oder lokalen Computern) zu kommunizieren.
-    <ul>
-      <li>Diese Kommunikation findet ausschließlich direkt zwischen Ihrem Smartphone und den lokalen Zielgeräten statt.</li>
-      <li>Es werden hierbei keine Daten an uns übertragen.</li>
-    </ul>
-  </li>
-  <li>
-    <strong>Kamera / Barcode- &amp; QR-Code-Scanner:</strong><br>
-    Für das Scannen von Barcodes und QR-Codes wird der Google Play Services Code Scanner (Google ML Kit) verwendet (siehe Abschnitt 4).
-  </li>
-</ul>
+      <h2>3. Zugriffsrechte und Schnittstellen der App</h2>
+      <p>Damit die App ihre Funktionen erfüllen kann, greift sie auf bestimmte Hardware- und Systemschnittstellen Ihres Geräts zu:</p>
+      <ul>
+        <li>
+          <strong>Bluetooth (<code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>):</strong><br>
+          Wird ausschließlich dazu verwendet, eine direkte, lokale Verbindung zu kompatiblen Bluetooth-Waagen oder Peripheriegeräten herzustellen und Messwerte zu empfangen. Es findet ausdrücklich keine Standortbestimmung über Bluetooth statt. <em>(Hinweis: Auf älteren Android-Versionen unter Android 12 erfordert das Betriebssystem technisch bedingt die Standortberechtigung für die Bluetooth-Gerätesuche; Standortdaten werden von der App jedoch weder erhoben noch verarbeitet.)</em>
+        </li>
+        <li>
+          <strong>NFC (<code>NFC</code>):</strong><br>
+          Wird genutzt, um NFC-Tags direkt am Gerät auszulesen oder zu beschreiben. Die Verarbeitung erfolgt rein lokal auf dem Gerät.
+        </li>
+        <li>
+          <strong>Lokales Netzwerk / WLAN &amp; Webhooks (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code>):</strong><br>
+          Die App bietet die Möglichkeit, einen lokalen Server bereitzustellen bzw. Webhooks zu nutzen, um im lokalen Netzwerk (WLAN) direkt mit anderen Geräten oder Systemen (z.&nbsp;B. anderen Smartphones oder lokalen Computern) zu kommunizieren.
+          <ul>
+            <li>Diese Kommunikation findet ausschließlich direkt zwischen Ihrem Smartphone und den lokalen Zielgeräten statt.</li>
+            <li>Es werden hierbei keine Daten an uns übertragen.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Kamera / Barcode- &amp; QR-Code-Scanner:</strong><br>
+          Für das Scannen von Barcodes und QR-Codes wird der Google Play Services Code Scanner (Google ML Kit) verwendet (siehe Abschnitt 4).
+        </li>
+      </ul>
 
-<h2>4. Einsatz von Drittanbieter-Diensten (Google Play Store &amp; Google Play Services)</h2>
-<p>Für die Bereitstellung der App sowie für die Barcode- und QR-Code-Erkennung nutzt die App Dienste der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland:</p>
-<ul>
-  <li>
-    <strong>Google Play Services Code Scanner (ML Kit):</strong><br>
-    Für das Scannen von Codes kommt das SDK von Google ML Kit zum Einsatz. Der eigentliche Scan-Vorgang sowie die Analyse des Kamerabildes finden vollständig lokal auf Ihrem Gerät statt. Es werden keine Kamerabilder oder gescannten Barcode-Inhalte an Google übermittelt. Im Rahmen der Bereitstellung und Aktualisierung des Scan-Moduls erhebt Google technische Diagnose- und Leistungsdaten (z.&nbsp;B. Informationen über den erfolgreichen Modell-Download, Absturzberichte, App-Paketname, Android-Version sowie eine pseudonyme Installations-ID).
-  </li>
-  <li>
-    <strong>Google Play Store &amp; Android Vitals:</strong><br>
-    Beim Herunterladen, Aktualisieren oder Ausführen der App über den Google Play Store verarbeitet Google eigenverantwortlich technische Nutzungs- und Diagnosedaten (z.&nbsp;B. Installationsstatus, Gerätemodell, Android-Version sowie anonymisierte Absturz- und Leistungsberichte über Android Vitals), um die Stabilität und Sicherheit der App-Verteilung zu gewährleisten.
-  </li>
-  <li>
-    <strong>Rechtsgrundlage:</strong><br>
-    Die Nutzung erfolgt auf Grundlage unseres berechtigten Interesses an einer zuverlässigen, sicheren und ressourcenschonenden Bereitstellung der App und ihrer Scan-Funktion (Art. 6 Abs. 1 lit. f DSGVO).
-  </li>
-</ul>
-<p>Weitere Informationen zum Datenschutz bei Google finden Sie in der Datenschutzerklärung von Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a></p>
+      <h2>4. Einsatz von Drittanbieter-Diensten (Google Play Store &amp; Google Play Services)</h2>
+      <p>Für die Bereitstellung der App sowie für die Barcode- und QR-Code-Erkennung nutzt die App Dienste der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland:</p>
+      <ul>
+        <li>
+          <strong>Google Play Services Code Scanner (ML Kit):</strong><br>
+          Für das Scannen von Codes kommt das SDK von Google ML Kit zum Einsatz. Der eigentliche Scan-Vorgang sowie die Analyse des Kamerabildes finden vollständig lokal auf Ihrem Gerät statt. Es werden keine Kamerabilder oder gescannten Barcode-Inhalte an Google übermittelt. Im Rahmen der Bereitstellung und Aktualisierung des Scan-Moduls erhebt Google technische Diagnose- und Leistungsdaten (z.&nbsp;B. Informationen über den erfolgreichen Modell-Download, Absturzberichte, App-Paketname, Android-Version sowie eine pseudonyme Installations-ID).
+        </li>
+        <li>
+          <strong>Google Play Store &amp; Android Vitals:</strong><br>
+          Beim Herunterladen, Aktualisieren oder Ausführen der App über den Google Play Store verarbeitet Google eigenverantwortlich technische Nutzungs- und Diagnosedaten (z.&nbsp;B. Installationsstatus, Gerätemodell, Android-Version sowie anonymisierte Absturz- und Leistungsberichte über Android Vitals), um die Stabilität und Sicherheit der App-Verteilung zu gewährleisten.
+        </li>
+        <li>
+          <strong>Rechtsgrundlage:</strong><br>
+          Die Nutzung erfolgt auf Grundlage unseres berechtigten Interesses an einer zuverlässigen, sicheren und ressourcenschonenden Bereitstellung der App und ihrer Scan-Funktion (Art. 6 Abs. 1 lit. f DSGVO).
+        </li>
+      </ul>
+      <p>Weitere Informationen zum Datenschutz bei Google finden Sie in der Datenschutzerklärung von Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a></p>
 
-<h2>5. Datensicherung über das Betriebssystem (Android Auto-Backup)</h2>
-<p>Sofern Sie in den Systemeinstellungen Ihres Android-Geräts die automatische Gerätesicherung (z.&nbsp;B. über Google One / Google Drive) aktiviert haben, werden die lokalen App-Daten (einschließlich der Datenbank) durch das Betriebssystem automatisch und verschlüsselt in Ihrem persönlichen Google-Konto gesichert. Diese Sicherung unterliegt den Einstellungen Ihres Google-Kontos; wir haben keinen Zugriff auf diese Backups. Sie können diese Funktion jederzeit in den Android-Systemeinstellungen deaktivieren.</p>
+      <h2>5. Datensicherung über das Betriebssystem (Android Auto-Backup)</h2>
+      <p>Sofern Sie in den Systemeinstellungen Ihres Android-Geräts die automatische Gerätesicherung (z.&nbsp;B. über Google One / Google Drive) aktiviert haben, werden die lokalen App-Daten (einschließlich der Datenbank) durch das Betriebssystem automatisch und verschlüsselt in Ihrem persönlichen Google-Konto gesichert. Diese Sicherung unterliegt den Einstellungen Ihres Google-Kontos; wir haben keinen Zugriff auf diese Backups. Sie können diese Funktion jederzeit in den Android-Systemeinstellungen deaktivieren.</p>
 
-<h2>6. Speicherdauer und Löschung Ihrer Daten</h2>
-<p>Da alle App-Daten lokal auf Ihrem Endgerät gespeichert werden, bestimmen Sie selbst über die Speicherdauer. Sie können Ihre Daten jederzeit innerhalb der App löschen, den App-Speicher über die Android-Systemeinstellungen leeren oder die Daten vollständig durch Deinstallation der App von Ihrem Gerät entfernen.</p>
+      <h2>6. Speicherdauer und Löschung Ihrer Daten</h2>
+      <p>Da alle App-Daten lokal auf Ihrem Endgerät gespeichert werden, bestimmen Sie selbst über die Speicherdauer. Sie können Ihre Daten jederzeit innerhalb der App löschen, den App-Speicher über die Android-Systemeinstellungen leeren oder die Daten vollständig durch Deinstallation der App von Ihrem Gerät entfernen.</p>
 
-<h2>7. Ihre Rechte als betroffene Person</h2>
-<p>Nach der DSGVO stehen Ihnen gegenüber dem Verantwortlichen – soweit personenbezogene Daten verarbeitet werden – folgende Rechte zu:</p>
-<ul>
-  <li>Recht auf Auskunft (Art. 15 DSGVO)</li>
-  <li>Recht auf Berichtigung (Art. 16 DSGVO)</li>
-  <li>Recht auf Löschung (Art. 17 DSGVO)</li>
-  <li>Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
-  <li>Recht auf Datenübertragbarkeit (Art. 20 DSGVO)</li>
-  <li>Widerspruchsrecht gegen die Verarbeitung (Art. 21 DSGVO)</li>
-</ul>
-<p>Zudem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde über die Verarbeitung Ihrer personenbezogenen Daten zu beschweren (Art. 77 DSGVO).</p>
+      <h2>7. Ihre Rechte als betroffene Person</h2>
+      <p>Nach der DSGVO stehen Ihnen gegenüber dem Verantwortlichen – soweit personenbezogene Daten verarbeitet werden – folgende Rechte zu:</p>
+      <ul>
+        <li>Recht auf Auskunft (Art. 15 DSGVO)</li>
+        <li>Recht auf Berichtigung (Art. 16 DSGVO)</li>
+        <li>Recht auf Löschung (Art. 17 DSGVO)</li>
+        <li>Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+        <li>Recht auf Datenübertragbarkeit (Art. 20 DSGVO)</li>
+        <li>Widerspruchsrecht gegen die Verarbeitung (Art. 21 DSGVO)</li>
+      </ul>
+      <p>Zudem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde über die Verarbeitung Ihrer personenbezogenen Daten zu beschweren (Art. 77 DSGVO).</p>
 
-<h2>8. Bereitstellung dieser Webseite (GitHub Pages)</h2>
-<p>Diese Datenschutzerklärung wird über GitHub Pages (GitHub Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA) bereitgestellt. Beim Aufruf dieser Webseite erfasst GitHub technisch bedingt Verbindungsdaten (z.&nbsp;B. Ihre IP-Adresse) in Server-Logfiles, um die Sicherheit und Auslieferung der Seite zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO). Weitere Informationen finden Sie in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von GitHub</a>.</p>
-
+      <h2>8. Bereitstellung dieser Webseite (GitHub Pages)</h2>
+      <p>Diese Datenschutzerklärung wird über GitHub Pages (GitHub Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA) bereitgestellt. Beim Aufruf dieser Webseite erfasst GitHub technisch bedingt Verbindungsdaten (z.&nbsp;B. Ihre IP-Adresse) in Server-Logfiles, um die Sicherheit und Auslieferung der Seite zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO). Weitere Informationen finden Sie in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von GitHub</a>.</p>
+    </section>
 
   </main>
 
@@ -962,7 +977,6 @@
     const moonIcon = document.getElementById('moon-icon');
     const htmlEl = document.documentElement;
 
-    // Gespeichertes Theme oder System-Präferenz laden
     const savedTheme = localStorage.getItem('theme');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     
