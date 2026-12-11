@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alles Wiegen (Pesar Todo) – Documentación</title>
+  <link rel="alternate" hreflang="de" href="index.html" />
+  <link rel="alternate" hreflang="en" href="en.html" />
+  <link rel="alternate" hreflang="es" href="es.html" />
+  
+  <!-- Tipografía AstroPaper: IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* Variables de color AstroPaper (Modo Claro y Oscuro) */
+    :root,
+    html[data-theme="light"] {
+      --color-fill: #fbfbfb;
+      --color-text-base: #282728;
+      --color-accent: #006cac;
+      --color-card: #e6e6e6;
+      --color-card-muted: #cccccc;
+      --color-border: #ece9e9;
+    }
+    .doc-image {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 1.25rem 0;
+      border: 1px dashed var(--color-border);
+      border-radius: 4px;
+    }
+
+    html[data-theme="dark"] {
+      --color-fill: #212737;
+      --color-text-base: #eaedf3;
+      --color-accent: #ff6b01;
+      --color-card: #343f60;
+      --color-card-muted: #8a3302;
+      --color-border: #ab4b08;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'IBM Plex Mono', monospace;
+      background-color: var(--color-fill);
+      color: var(--color-text-base);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    body {
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 0 1.25rem 4rem 1.25rem;
+      line-height: 1.75;
+      font-size: 1rem;
+    }
+
+    /* Encabezado y Navegación */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.75rem 0;
+      border-bottom: 1px dashed var(--color-border);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .site-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--color-text-base);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .nav-actions a {
+      color: var(--color-text-base);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .nav-actions a:hover {
+      color: var(--color-accent);
+    }
+
+    .lang-switch {
+      font-size: 0.85rem;
+      border-left: 1px dashed var(--color-border);
+      padding-left: 1rem;
+    }
+
+    .lang-switch strong {
+      color: var(--color-accent);
+    }
+
+    /* Botón de cambio de tema */
+    #theme-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--color-text-base);
+      display: flex;
+      align-items: center;
+      padding: 0.25rem;
+    }
+
+    #theme-btn:hover {
+      color: var(--color-accent);
+    }
+
+    /* Sección Hero / Título */
+    .hero {
+      padding: 2.5rem 0 2rem 0;
+      border-bottom: 1px dashed var(--color-border);
+    }
+
+    .hero h1 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--color-accent);
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      opacity: 0.85;
+    }
+
+    /* Índice de contenidos */
+    .toc-box {
+      margin: 2rem 0;
+      padding: 1.25rem 1.5rem;
+      border: 1px dashed var(--color-border);
+      background-color: rgba(128, 128, 128, 0.04);
+      border-radius: 4px;
+    }
+
+    .toc-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin-left: 0;
+    }
+
+    .toc-list li {
+      margin: 0.3rem 0;
+    }
+
+    .toc-list a {
+      color: var(--color-text-base);
+      text-decoration: none;
+      border-bottom: 1px dashed transparent;
+    }
+
+    .toc-list a:hover {
+      color: var(--color-accent);
+      border-bottom-color: var(--color-accent);
+    }
+
+    .toc-lvl-1 { font-weight: 600; margin-top: 0.5rem !important; }
+    .toc-lvl-2 { padding-left: 1.25rem; font-size: 0.95rem; }
+    .toc-lvl-3 { padding-left: 2.5rem; font-size: 0.9rem; opacity: 0.85; }
+
+    /* Títulos y Contenido */
+    section {
+      padding: 2rem 0;
+      border-bottom: 1px dashed var(--color-border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h1.section-h1 {
+      font-size: 1.75rem;
+      color: var(--color-accent);
+      margin-bottom: 1rem;
+      scroll-margin-top: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      scroll-margin-top: 1.5rem;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--color-accent);
+      scroll-margin-top: 1.5rem;
+    }
+
+    h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      scroll-margin-top: 1.5rem;
+    }
+
+    h1.section-h1::before, h2::before, h3::before {
+      content: "# ";
+      color: var(--color-accent);
+      opacity: 0.6;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    ul, ol {
+      margin-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    li > ul, li > ol {
+      margin-top: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    a {
+      color: var(--color-accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      opacity: 0.8;
+    }
+
+    /* Estilo de Tablas */
+    .table-wrapper {
+      margin: 1.5rem 0;
+      overflow-x: auto;
+      border: 1px dashed var(--color-border);
+      border-radius: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    thead {
+      background-color: rgba(128, 128, 128, 0.08);
+      border-bottom: 1px dashed var(--color-border);
+    }
+
+    th {
+      padding: 0.75rem 1rem;
+      font-weight: 700;
+      color: var(--color-accent);
+      border-right: 1px dashed var(--color-border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px dashed var(--color-border);
+      border-right: 1px dashed var(--color-border);
+      vertical-align: top;
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: rgba(128, 128, 128, 0.04);
+    }
+
+    /* Cuadrícula de puntuación */
+    .ranking-modes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .ranking-mode {
+      padding: 1rem 1.25rem;
+      border: 1px dashed var(--color-border);
+      background-color: rgba(128, 128, 128, 0.04);
+      border-radius: 4px;
+    }
+
+    .ranking-mode h4 {
+      margin-top: 0;
+      color: var(--color-accent);
+    }
+
+    .ranking-mode p {
+      margin-bottom: 0;
+      font-size: 0.9rem;
+    }
+
+    /* Marcador de posición multimedia */
+    .media-placeholder {
+      border: 1px dashed var(--color-accent);
+      padding: 1.5rem;
+      text-align: center;
+      margin: 1.25rem 0;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      opacity: 0.85;
+      background-color: rgba(128, 128, 128, 0.03);
+    }
+
+    /* Cuadro de notas */
+    .note-box {
+      border-left: 3px solid var(--color-accent);
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      background-color: rgba(128, 128, 128, 0.04);
+      font-size: 0.95rem;
+    }
+
+    /* Pie de página */
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px dashed var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    footer a {
+      color: var(--color-accent);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navegación -->
+  <header>
+    <a href="#" class="site-title">Alles Wiegen</a>
+    <div class="nav-actions">
+      <a href="#resumen">Docs</a>
+      <a href="#hardware">Hardware</a>
+      <span class="lang-switch">
+        <a href="index.html">DE</a> | <a href="en.html">EN</a> | <strong>ES</strong>
+      </span>
+      <button id="theme-btn" aria-label="Cambiar tema" title="Alternar modo claro/oscuro">
+        <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sección Hero -->
+  <div class="hero">
+    <h1>Bier-Wiegen / Alles-Wiegen</h1>
+    <p>La aplicación se encuentra actualmente en fase de prueba alfa cerrada. Su lanzamiento en Google Play Store está previsto para mediados de diciembre de 2026 y se enlazará aquí en cuanto esté disponible.</p>
+  </div>
+
+  <!-- Índice de contenidos -->
+  <nav class="toc-box" aria-label="Índice de contenidos">
+    <span class="toc-title">Índice de contenidos</span>
+    <ul class="toc-list">
+      <li class="toc-lvl-1"><a href="#resumen">Resumen</a></li>
+      <li class="toc-lvl-2"><a href="#caracteristicas">Características principales</a></li>
+      <li class="toc-lvl-2"><a href="#versiones">Historial de versiones</a></li>
+      <li class="toc-lvl-1"><a href="#uso-app">Uso de la App</a></li>
+      <li class="toc-lvl-2"><a href="#configurar-bascula">Configurar la báscula</a></li>
+      <li class="toc-lvl-2"><a href="#en-el-juego">En el juego</a></li>
+      <li class="toc-lvl-3"><a href="#juego-estandar">Juego estándar</a></li>
+      <li class="toc-lvl-3"><a href="#bagel">Bagel</a></li>
+      <li class="toc-lvl-3"><a href="#modo-objetos">Modo Objetos (Items)</a></li>
+      <li class="toc-lvl-2"><a href="#logros">Logros / Achievements</a></li>
+      <li class="toc-lvl-2"><a href="#resultados">Resultados</a></li>
+      <li class="toc-lvl-3"><a href="#clasificacion">Clasificación</a></li>
+      <li class="toc-lvl-3"><a href="#eventos">Eventos</a></li>
+      <li class="toc-lvl-2"><a href="#editar-resultados">Editar resultados</a></li>
+      <li class="toc-lvl-3"><a href="#compartir-resultados">Compartir resultados</a></li>
+      <li class="toc-lvl-2"><a href="#otras-opciones">Otras opciones</a></li>
+      <li class="toc-lvl-1"><a href="#hardware">Hardware</a></li>
+      <li class="toc-lvl-2"><a href="#descripcion">Descripción</a></li>
+      <li class="toc-lvl-2"><a href="#la-caja">La caja</a></li>
+      <li class="toc-lvl-2"><a href="#las-insignias">Las insignias (Badges)</a></li>
+      <li class="toc-lvl-3"><a href="#imagenes">Imágenes</a></li>
+      <li class="toc-lvl-3"><a href="#bandas">Bandas elásticas</a></li>
+      <li class="toc-lvl-3"><a href="#ventosas">Ventosas</a></li>
+      <li class="toc-lvl-1"><a href="#privacidad">Política de privacidad</a></li>
+    </ul>
+  </nav>
+
+  <!-- Contenido principal -->
+  <main>
+
+    <!-- 1. Resumen -->
+    <section id="resumen">
+      <h1 class="section-h1">Resumen</h1>
+      <p>
+        ¿Qué es <strong>Alles Wiegen</strong> (Pesar Todo)? Comenzó como un juego de beber llamado «Bier Wiegen» (Pesar Cerveza), pero evolucionó hasta convertirse en «Alles Wiegen». 
+        Ya hemos jugado con cerveza, vino, agua e incluso pepinillos (ya todo un clásico en festivales): pesa lo que quieras.
+      </p>
+
+      <h2 id="caracteristicas">Características principales</h2>
+      <p>
+        La aplicación permite jugar con el mínimo esfuerzo por tu parte:
+      </p>
+      <ul>
+        <li><strong>Báscula Bluetooth:</strong> Las mediciones se transmiten automáticamente al teléfono móvil.</li>
+        <li><strong>Chips NFC:</strong> La asignación a cada jugador se realiza mediante un chip NFC adherido al vaso o botella. Los chips se pueden personalizar con diferentes insignias (badges).</li>
+        <li><strong>Modo horizontal:</strong> Al girar el dispositivo en horizontal, los elementos de la interfaz se reorganizan para que puedas proyectar la partida en un <strong>televisor</strong> o proyector de forma clara para todos los jugadores.</li>
+        <li><strong>Servidor local:</strong> De forma alternativa o adicional, se puede iniciar un servidor local para que cada jugador vea toda la información relevante directamente en su propio móvil (todos los dispositivos deben estar en la misma red Wi-Fi o punto de acceso).</li>
+        <li><strong>Clasificación y Eventos:</strong> Los resultados se registran en una tabla histórica. También puedes crear eventos específicos para coronar, por ejemplo, al campeón de un festival.</li>
+        <li><strong>Transferencia de datos:</strong> Como los datos se guardan solo localmente, puedes usar siempre el mismo teléfono o transferir partidas individuales mediante <strong>código QR</strong> o en bloque mediante <strong>importación/exportación CSV</strong>.</li>
+      </ul>
+
+      <h2 id="versiones">Historial de versiones</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Versión</th>
+              <th>Cambios y novedades</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Versión 1.20</strong></td>
+              <td>
+                <ul>
+                  <li>Introducción del sistema de logros (trofeos de bronce, plata y oro)</li>
+                  <li>Posibilidad de eliminar jugadores durante una partida en curso</li>
+                  <li>Gráfico de evaluación final con nuevas métricas de puntuación y filtro de jugadores</li>
+                  <li>Transmisión de vídeo de Bagel mediante el servidor web local y vídeo de Bagel-sobre-Bagel</li>
+                  <li>Protección contra retrocesos múltiples accidentales que interrumpían la partida</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Versión 1.19</strong></td>
+              <td>
+                <ul>
+                  <li>Guía de inicio rápido incorporada</li>
+                  <li>Función de deshacer / volver atrás durante la partida</li>
+                  <li>Mejoras de estabilidad y rediseño del servidor web local</li>
+                  <li>Corrección de errores en la asignación de objetos (items)</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Versión 1.18</strong></td>
+              <td>
+                <ul>
+                  <li>Rediseño visual de las fases de pesaje y descripciones de puntos</li>
+                  <li>Entrada de valores objetivo limitada a números enteros</li>
+                  <li>Consejos de interfaz ocultables y configurables desde las opciones</li>
+                  <li>Animación de ganador añadida al finalizar la partida</li>
+                  <li>Las preferencias de ordenación se guardan entre sesiones</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Versión 1.17</strong></td>
+              <td>
+                <ul>
+                  <li>Versión inicial para pruebas cerradas</li>
+                  <li>Incorporación de comentarios y corrección de errores gráficos</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Versión 1.16</strong></td>
+              <td>
+                <ul>
+                  <li>Escaneo activo de básculas Bluetooth cercanas</li>
+                  <li>Ajustes en webhooks y HTML del servidor</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Versión 1.15</strong></td>
+              <td>
+                <ul>
+                  <li>Servidor local añadido para uso con múltiples teléfonos</li>
+                  <li>Ajuste de la paleta de colores</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Versión 1.14</strong></td>
+              <td>
+                <ul>
+                  <li>Nuevos logotipos de objetos y objetos personalizables</li>
+                  <li>Mayor legibilidad de la puntuación en modo oscuro</li>
+                  <li>Mensaje de bienvenida al inicio de la partida</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Versión 1.13</strong></td>
+              <td>
+                <ul>
+                  <li>Información sobre objetos y cálculo de puntos en opciones</li>
+                  <li>Se evita que el primer clasificado reciba un «Lúpulo Azul»</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Versión 1.12</strong></td>
+              <td>
+                <ul>
+                  <li>Introducción de notas de parche</li>
+                  <li>Modo Objetos añadido</li>
+                  <li>Mejora en la transferencia de partidas (CSV / QR)</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Versión 1.0.0</strong></td>
+              <td>
+                <ul>
+                  <li>Primera versión funcional</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. Uso de la App -->
+    <section id="uso-app">
+      <h1 class="section-h1">Uso de la App</h1>
+      <p>
+        A continuación se explica cómo configurar la báscula Bluetooth y el desarrollo de los distintos modos de juego. 
+        La aplicación está diseñada para usarse con una báscula compatible y chips NFC, aunque también puedes:
+      </p>
+      <ul>
+        <li>utilizar una báscula de cocina convencional e introducir los valores manualmente, o</li>
+        <li>utilizar únicamente la báscula Bluetooth sin chips NFC (las diferencias de uso se detallan más abajo).</li>
+      </ul>
+
+      <h2 id="configurar-bascula">Configurar la báscula</h2>
+      <p>
+        Para aprovechar las funciones Bluetooth de la báscula, vincúlala directamente en la app:
+      </p>
+      <ul>
+        <li><strong>Escaneo Bluetooth en la app:</strong> Ve a <em>Bluetooth</em> en las opciones. Mediante el escáner integrado puedes buscar, seleccionar y vincular básculas Bluetooth cercanas directamente (por lo general ya no se necesita una app externa como «nRF Connect»).</li>
+        <li><strong>Introducir dirección MAC manualmente:</strong> Como alternativa, puedes escribir la dirección MAC de tu báscula (p.&nbsp;ej., <code>FF:03:00:6A:F5:06</code>). Los campos <em>Service UUID</em> y <em>Characteristic UUID</em> suelen mantenerse sin cambios.</li>
+        <li><strong>Guardar y gestionar:</strong> Solo es necesario introducir la dirección MAC una vez. Si tú y tus amigos tenéis varias básculas, podéis asignarles un nombre, guardarlas y cargarlas fácilmente.</li>
+      </ul>
+      <p>Encontrarás una lista de básculas compatibles en la sección <a href="#hardware">Hardware</a>.</p>
+
+      <h2 id="en-el-juego">En el juego</h2>
+      <p>
+        Si utilizas una báscula Bluetooth, pulsa <em>«Conectar»</em>; la conexión exitosa se indicará en pantalla. 
+        Actualmente hay dos modos de juego disponibles: el <strong>Modo Estándar</strong> y el <strong>Modo Objetos</strong>.
+      </p>
+
+      <h3 id="juego-estandar">Juego estándar</h3>
+
+      <h4>I. Configuración de jugadores y peso inicial</h4>
+      <ul>
+        <li>
+          <strong>Añadir jugadores:</strong> Introduce los nombres de los participantes o recupéralos de partidas anteriores mediante <em>«Cargar últimos»</em>.
+        </li>
+        <li>
+          <strong>Definir regla especial:</strong> Mediante el icono de engranaje puedes configurar qué ocurre al clavar el peso (0&nbsp;g de desviación): o bien se elige a un jugador para que se acabe su bebida de golpe (ver sección <a href="#bagel">Bagel</a>), o todos los demás beben un trago.
+        </li>
+        <li>
+          <strong>Iniciar pesaje:</strong> Comienza pulsando <em>«Pesar»</em> y registra el peso inicial de todas las bebidas:
+          <img src="button.png" alt="Vista de introducción de peso en la app" class="doc-image" />
+          <ul>
+            <li>
+              <strong>Báscula normal:</strong> Usa los campos de texto para introducir los valores en gramos manualmente.
+            </li>
+            <li>
+              <strong>Báscula Bluetooth (sin NFC):</strong> Pulsa el botón <strong>(1)</strong> para capturar automáticamente el peso medido en ese momento para el jugador correspondiente.
+            </li>
+            <li>
+              <strong>Báscula Bluetooth (con NFC):</strong>
+              <ol>
+                <li>Acerca el chip NFC del jugador a la antena NFC del teléfono móvil.</li>
+                <li>El teléfono vibrará brevemente (se puede desactivar, ver <a href="#otras-opciones">Otras opciones</a>) y mostrará el ID del chip.</li>
+                <li>Coloca la bebida llena sobre la báscula, asigna el chip al jugador mediante el botón <strong>(1)</strong> y guarda el peso inicial.</li>
+              </ol>
+            </li>
+          </ul>
+        </li>
+        <li>
+          Una vez registrados todos los pesos iniciales, puede comenzar la partida.
+        </li>
+      </ul>
+
+      <h4>II. Desarrollo de la ronda (Game-Loop)</h4>
+      <ol>
+        <li>
+          <strong>Fijar el objetivo de la ronda:</strong> El jugador que más haya bebido hasta el momento (en la primera ronda, el primer jugador registrado) establece el objetivo de la ronda en gramos (p.&nbsp;ej., 50&nbsp;g).<br>
+          <em>Recomendación:</em> Elegid un mínimo de al menos 30&nbsp;g, ya que de lo contrario los jugadores con tragos de penalización tendrán problemas rápidamente.
+        </li>
+        <li>
+          <strong>Objetivo personal:</strong> El sistema calcula un objetivo individual para cada participante para que todos beban al mismo ritmo. Esto significa que primero deben alcanzar la cantidad de quien más ha bebido y, además, beber el objetivo de la ronda.
+        </li>
+        <li>
+          <strong>Beber:</strong> Todos intentan alcanzar su cantidad objetivo. Solo está permitido llevarse el vaso a la boca <strong>una vez</strong>; no se permite rectificar ni dar sorbos adicionales.
+        </li>
+        <li>
+          <strong>Pesar el nuevo peso:</strong> El pesaje se realiza igual que al principio, pero con chips NFC ya no hace falta reasignarlos: basta con escanear el chip, poner la bebida en la báscula y el resto ocurre automáticamente.<br>
+          <strong>Importante:</strong> ¡Escanea la siguiente bebida solo después de haber retirado la anterior de la báscula!
+          <ul>
+            <li>La desviación respecto al objetivo personal se muestra al instante: un <strong>valor negativo</strong> significa que el trago fue demasiado pequeño; un <strong>valor positivo</strong> significa que fue demasiado grande.</li>
+            <li>Cuando estén todos los pesos registrados, pulsad <em>«Otra ronda»</em> (si a todos les queda suficiente bebida) o <em>«Finalizar»</em> para ver la clasificación final.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Funciones especiales y errores:</strong>
+          <ul>
+            <li><strong>Botón Atrás:</strong> Si ocurre algún error durante el pesaje o al introducir el objetivo, el botón de retroceso integrado permite volver al paso anterior.</li>
+            <li><strong>Eliminar jugador:</strong> Si un jugador debe abandonar la partida a mitad de juego, se le puede eliminar directamente desde el menú de jugadores.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Evaluación de la ronda:</strong>
+          <ul>
+            <li>La persona con mayor desviación bebe un trago de penalización y la más precisa puede repartir un trago.</li>
+            <li>Con una desviación de solo <strong>1&nbsp;g</strong>, todos los demás jugadores deben beber un trago de penalización.</li>
+            <li><strong>Caso especial 0&nbsp;g de desviación («Bagel»):</strong> Si esta opción está activada, se aplica la regla Bagel (ver más abajo).</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3 id="bagel">Bagel</h3>
+      <p>
+        Quien acierte su objetivo al gramo exacto puede elegir a una persona que deberá terminarse su bebida entera de un tirón:
+      </p>
+      <ol>
+        <li>Selecciona a la persona afectada en la app.</li>
+        <li>Esta coge una bebida nueva, la pesa y pulsas <em>«Siguiente»</em>.</li>
+        <li>A continuación, debe beber de la nueva bebida hasta alcanzar su nivel de llenado anterior (mostrado en pantalla).</li>
+        <li>Pesa el nuevo peso y pulsa <em>«Siguiente»</em>.</li>
+      </ol>
+      <div class="note-box">
+        <p><strong>Consejo de regla casera:</strong> Si la cantidad a recuperar supera los 200&nbsp;g, se permite realizar un pesaje intermedio.</p>
+        <p style="margin-bottom: 0;"><strong>Nota:</strong> Esta opción se puede activar o desactivar al inicio de la partida. También puedes configurar la reproducción del «jingle de Bagel» en los ajustes (ver <a href="#otras-opciones">Otras opciones</a>).</p>
+      </div>
+
+      <h3 id="modo-objetos">Modo Objetos (Items)</h3>
+      <p>
+        El Modo Objetos funciona exactamente igual que el Modo Estándar, pero en lugar de repartir tragos se utilizan «objetos» con habilidades especiales. 
+        La potencia, probabilidad y distribución de los objetos pueden consultarse y editarse directamente dentro de la aplicación.
+      </p>
+
+      <h2 id="logros">Logros / Achievements</h2>
+      <p>
+        En la versión 1.20 se introdujo un <strong>sistema de logros</strong>. Los jugadores pueden desbloquear trofeos de bronce, plata y oro durante las partidas por hazañas especiales, precisión extrema o coincidencias curiosas.
+      </p>
+      <p>
+        Entre los logros desbloqueables se incluyen:
+      </p>
+      <ul>
+        <li><strong>Panadero:</strong> Consigue 2 o más Bagels en una sola partida.</li>
+        <li><strong>El Madrugador:</strong> Gana una partida entre las 6:00 y las 12:00 de la mañana.</li>
+        <li><strong>Malamente Constante:</strong> Mantén un error de entre 20&nbsp;g y 30&nbsp;g en todas las rondas de una partida.</li>
+        <li><strong>¡NICE!:</strong> Termina la partida con exactamente 69&nbsp;g de error total.</li>
+        <li><strong>Rey del Pesaje:</strong> Termina la partida con un error medio inferior a 6&nbsp;g.</li>
+        <li><strong>Boda:</strong> Termina la partida con exactamente el mismo error total que otro jugador.</li>
+        <li><strong>Dios del Pesaje:</strong> Gana una partida habiendo liderado de principio a fin.</li>
+        <li><strong>Usurpador:</strong> Golpea al primer clasificado con un «Lúpulo Azul» haciendo que pierda el liderato.</li>
+        <li><strong>Remontada:</strong> Ve último tras la primera ronda y acaba ganando la partida.</li>
+      </ul>
+
+      <h2 id="resultados">Resultados</h2>
+      <p>
+        Al finalizar la partida se muestra la clasificación final junto con una animación para el ganador. Además, dispones de un <strong>gráfico interactivo de evaluación</strong> donde puedes analizar la evolución del error de cada jugador ronda por ronda, ocultar o mostrar jugadores y alternar métricas.
+      </p>
+      <p>
+        Para la clasificación general puedes elegir entre cuatro modos de puntuación:
+      </p>
+      <div class="ranking-modes">
+        <div class="ranking-mode" data-mode="Gesamt">
+          <h4>Clásico</h4>
+          <p>Puntuación clásica contando todos los tragos.</p>
+        </div>
+        <div class="ranking-mode" data-mode="OhneExxer">
+          <h4>Sin Bagel</h4>
+          <p>Se ignoran los errores derivados de un Bagel.</p>
+        </div>
+        <div class="ranking-mode" data-mode="OhneWorst">
+          <h4>Sin error máx.</h4>
+          <p>Se descarta el peor trago (puede provenir de un Bagel).</p>
+        </div>
+        <div class="ranking-mode" data-mode="Profi">
+          <h4>Sin Bagel y sin error máx.</h4>
+          <p>Se ignoran tanto los errores por Bagel como el peor trago normal.</p>
+        </div>
+      </div>
+
+      <h3 id="clasificacion">Clasificación</h3>
+      <p>
+        Todas las partidas se guardan localmente para generar una tabla de clasificación histórica.
+      </p>
+
+      <h3 id="eventos">Eventos</h3>
+      <p>
+        Además de la clasificación histórica general, puedes crear «Eventos» acotados en el tiempo, por ejemplo para un festival.
+      </p>
+
+      <h2 id="editar-resultados">Editar resultados</h2>
+      <p>
+        Aquí tienes la posibilidad de modificar cualquier resultado a posteriori si fuera necesario.
+      </p>
+
+      <h3 id="compartir-resultados">Compartir resultados</h3>
+      <p>
+        Los datos de juego se guardan únicamente en el dispositivo local. Si deseas llevar una clasificación compartida con tus amigos, tienes dos opciones:
+      </p>
+      <ol>
+        <li><strong>Código QR:</strong> Puedes transferir partidas individuales mediante código QR (al terminar la partida o desde la vista <em>«Todas las partidas»</em>). Utiliza el escáner QR integrado en la app (servicio de Google, ver <a href="#privacidad">Política de privacidad</a>) dentro del menú de Eventos.</li>
+        <li><strong>Exportación/Importación CSV:</strong> También puedes exportar e importar todas las partidas en bloque como archivo CSV mediante los botones correspondientes en <em>«Todas las partidas»</em>.</li>
+      </ol>
+
+      <h2 id="otras-opciones">Otras opciones</h2>
+      <ul>
+        <li><strong>Guía de inicio rápido y consejos de interfaz:</strong> Desde las opciones o el icono de ayuda puedes abrir en cualquier momento una guía rápida de 3 pasos. Los consejos interactivos en pantalla también pueden activarse o desactivarse en las opciones.</li>
+        <li><strong>Bluetooth:</strong> Ajustes de vinculación (ver <a href="#configurar-bascula">Configurar la báscula</a>).</li>
+        <li><strong>Juego:</strong> Configura si debe sonar el jingle de Bagel y si los jugadores deben ordenarse según su posición (mantener el orden inicial o de asiento resulta útil al introducir los pesos manualmente).</li>
+        <li><strong>Objetos:</strong> Personaliza las propiedades y probabilidades de los objetos.</li>
+        <li><strong>General:</strong> Configura si el teléfono debe vibrar al detectar un chip NFC y si se muestra el aviso al iniciar la app. También puedes elegir una carpeta local con vídeos para reproducir durante el jingle de Bagel (por defecto incluye un vídeo interno).</li>
+      </ul>
+    </section>
+
+    <!-- 3. Hardware -->
+    <section id="hardware">
+      <h1 class="section-h1">Hardware</h1>
+      <p>
+        La aplicación funciona perfectamente de forma independiente, pero con los componentes adecuados la experiencia de juego es mucho más fluida.
+      </p>
+
+      <h2 id="descripcion">Descripción</h2>
+      <p>
+        Estos son los componentes que utilicé para mi prototipo. Como no tengo ninguna colaboración con los fabricantes ni utilizo enlaces de afiliado, aquí solo figuran las especificaciones técnicas para que puedas encontrarlos fácilmente en cualquier tienda de tu elección. Por supuesto, puedes crear tus propias variantes.
+      </p>
+      <div class="note-box">
+        <strong>Importante respecto a la báscula:</strong> Asegúrate de adquirir el modelo compatible, ya que probablemente otras básculas Bluetooth no funcionen. Si tienes otra báscula Bluetooth, contáctame y podemos intentar implementar su soporte en la app.
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Artículo</th>
+              <th>Descripción / Especificación del modelo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Caja de madera</strong></td>
+              <td>Caja de madera con tapa | 34 x 25.3 x 5.3 cm</td>
+            </tr>
+            <tr>
+              <td><strong>Banda elástica</strong></td>
+              <td>Cinta elástica plana de 38 mm (1.5 pulgadas) de ancho</td>
+            </tr>
+            <tr>
+              <td><strong>Báscula Bluetooth</strong></td>
+              <td>arboleaf Kitchen Scales with App and Calorie Counter USB 10 kg / 0.5 g</td>
+            </tr>
+            <tr>
+              <td><strong>Adhesivos de velcro</strong></td>
+              <td>20 pares de puntos de velcro redondos autoadhesivos de 40 mm, color negro</td>
+            </tr>
+            <tr>
+              <td><strong>Chips NFC</strong></td>
+              <td>Pegatinas / Etiquetas NFC On-Metal <em>(Importante: ¡Deben ser chips aptos para superficies metálicas / «Stick on Metal»!)</em></td>
+            </tr>
+            <tr>
+              <td><strong>Cinta de velcro</strong></td>
+              <td>Cinta de velcro para coser <em>(Importante: ¡no autoadhesiva!)</em></td>
+            </tr>
+            <tr>
+              <td><strong>Ventosas</strong></td>
+              <td>Paquete de 20 ventosas de 20 mm de diámetro</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="la-caja">La caja</h2>
+      <p>
+        Esta es la caja de transporte que construí; puede serviros como inspiración. 
+        A continuación describo el montaje por si queréis replicarla total o parcialmente:
+      </p>
+      <img src="box_open.png" alt="Caja abierta para Alles Wiegen con báscula e insignias" class="doc-image" />
+      <img src="box_zu.png" alt="Caja cerrada para Alles Wiegen" class="doc-image" />
+      <ul>
+        <li>Pega las piezas impresas en 3D <a href="https://github.com/Zygon-Labs/alles-wiegen/blob/main/linke seite 2.stl" target="_blank" rel="noopener">Lado izquierdo</a> y <a href="https://github.com/Zygon-Labs/alles-wiegen/blob/main/rechteseite 2.stl" target="_blank" rel="noopener">Lado derecho</a> dentro de la caja para guardar de forma segura las bandas, ventosas y accesorios. Para el soporte de insignias en la tapa, utiliza simplemente la otra cara de los puntos de velcro. Con ayuda de la <a href="https://github.com/Zygon-Labs/alles-wiegen/blob/main/Schablone.stl" target="_blank" rel="noopener">Plantilla (Schablone.stl)</a> podrás distribuirlos de manera uniforme.</li>
+        <li>Para fijar la báscula, hice pequeñas hendiduras para sus patas en la base de madera con un avellanador, y desde arriba un trozo de espuma rígida la presiona al cerrar. Proyecté el <a href="https://github.com/Zygon-Labs/alles-wiegen/blob/main/Titel.png" target="_blank" rel="noopener">Título</a> sobre la tapa con un proyector y lo grabé con un soldador.</li>
+      </ul>
+
+      <h2 id="las-insignias">Las insignias (Badges)</h2>
+      <p>
+        Las insignias combinan un chip NFC con una imagen. Mientras que los chips son necesarios para la lectura NFC, las imágenes son puramente decorativas.
+        <img src="badges_2.png" alt="Insignias colocadas en jarra y botella" class="doc-image" />
+      </p>
+
+      <h3 id="imagenes">Imágenes</h3>
+      <p>
+        <strong>Descripción:</strong> Aunque sean meramente estéticas, elegir una insignia nueva en cada ronda para personalizar tu bebida siempre resulta muy divertido. 
+        Las imágenes que usamos en privado pueden estar protegidas por derechos de autor, por lo que no puedo mostrar ejemplos aquí. Cualquier referencia de la cultura pop —especialmente series de la infancia— siempre triunfa entre amigos.
+      </p>
+      <div class="media-placeholder">
+        [Nota: No se muestran imágenes de ejemplo por motivos de derechos de autor]
+      </div>
+      <p><strong>Instrucciones:</strong></p>
+      <ol>
+        <li>Prepara las imágenes deseadas en el ordenador (preferiblemente redondas y ligeramente más grandes que los puntos de velcro de 40&nbsp;mm).</li>
+        <li>Imprímelas en un servicio de fotografía y recórtalas.</li>
+        <li>Pega las imágenes sobre la cara adhesiva de los puntos de velcro redondos de la lista.</li>
+      </ol>
+
+      <h3 id="bandas">Bandas elásticas</h3>
+      <p>
+        <strong>Descripción:</strong> Las bandas elásticas permiten sujetar las insignias y los chips NFC a la mayoría de botellas, latas y vasos. No funcionan tan bien en jarras muy grandes con asa.
+      </p>
+      <img src="band.png" alt="Banda elástica con chip NFC" class="doc-image" />
+      <p><strong>Instrucciones:</strong></p>
+      <ol>
+        <li>Corta la banda elástica a unos 25&nbsp;cm de largo (sella brevemente los extremos con un mechero para evitar que se deshilachen).</li>
+        <li>Cose una tira de velcro para coser (asegúrate de usar la parte complementaria a las insignias) a unos 2,5&nbsp;cm de uno de los extremos de la banda.</li>
+        <li>Coloca la banda ligeramente tensada alrededor de una lata normal y marca el solapamiento (o sujétalo con un alfiler).</li>
+        <li>Pega el chip NFC en el centro entre los extremos superpuestos, aproximadamente debajo de la tira de velcro cosida.</li>
+        <li>Cose ambos extremos entre sí (ten cuidado de no perforar ni dañar el chip NFC). ¡Listo!</li>
+      </ol>
+      <div class="note-box">
+        <strong>Consejo:</strong> Muchas pulseras de festivales incorporan actualmente un chip NFC que también funciona. Basta con pasar la etiqueta de la pulsera por una goma más fina y estará lista para usar.
+      </div>
+
+      <h3 id="ventosas">Ventosas</h3>
+      <p>
+        <strong>Descripción:</strong> Las ventosas permiten fijar las insignias y los chips NFC en botellas, latas y jarras lisas. En vasos de plástico rugoso no se adhieren tan bien.
+      </p>
+      <img src="saugnapf.png" alt="Ventosa con chip NFC" class="doc-image" />
+      <p><strong>Instrucciones:</strong></p>
+      <ol>
+        <li>Imprime en 3D el adaptador: <a href="https://github.com/Zygon-Labs/alles-wiegen/blob/main/Saugnapf.stl" target="_blank" rel="noopener">Saugnapf.stl en GitHub</a>.</li>
+        <li>Introduce la ventosa adquirida en la ranura prevista para ello.</li>
+        <li>Pega encima el chip NFC y la cara complementaria del punto de velcro. ¡Listo!</li>
+      </ol>
+    </section>
+  
+    <!-- 4. Política de privacidad -->
+    <section id="privacidad">
+      <h1 class="section-h1">Política de privacidad</h1>
+      <p><strong>App:</strong> AllesWiegen &bull; <strong>Última actualización:</strong> Noviembre de 2026</p>
+
+      <h2>1. Responsable del tratamiento</h2>
+      <p>El responsable del tratamiento de datos en relación con esta aplicación, a efectos del Reglamento General de Protección de Datos (RGPD), es:</p>
+      <p>
+        <strong>Leon Müller</strong><br>
+        Mittelweg 14<br>
+        93138 Lappersdorf, Alemania<br>
+        Correo electrónico: <a href="mailto:zygonlabs@gmx.net">zygonlabs@gmx.net</a>
+      </p>
+
+      <h2>2. Principio fundamental: Procesamiento local de datos</h2>
+      <p>La protección de tus datos es nuestra máxima prioridad. La aplicación «AllesWiegen» está diseñada para que todos los datos que registres (como mediciones de peso, artículos, ajustes e historiales) se almacenen exclusivamente de forma local en tu teléfono móvil en una base de datos interna.</p>
+      <p>No operamos servidores propios ni tenemos acceso al contenido guardado en tu aplicación. Nunca se nos transmiten tus datos de pesaje.</p>
+
+      <h2>3. Permisos e interfaces de la aplicación</h2>
+      <p>Para cumplir sus funciones, la aplicación accede a determinadas interfaces de hardware y del sistema de tu dispositivo:</p>
+      <ul>
+        <li>
+          <strong>Bluetooth (<code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>):</strong><br>
+          Se utiliza exclusivamente para establecer una conexión local directa con básculas Bluetooth o periféricos compatibles y recibir mediciones. No se realiza ningún seguimiento de ubicación por Bluetooth. <em>(Nota: En versiones anteriores a Android 12, el sistema operativo exige técnicamente el permiso de ubicación para buscar dispositivos Bluetooth; no obstante, la aplicación no recopila ni procesa datos de ubicación).</em>
+        </li>
+        <li>
+          <strong>NFC (<code>NFC</code>):</strong><br>
+          Se utiliza para leer o escribir etiquetas NFC directamente en el dispositivo. El procesamiento se realiza de forma estrictamente local en tu teléfono.
+        </li>
+        <li>
+          <strong>Red local / Wi-Fi y Webhooks (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code>):</strong><br>
+          La aplicación permite alojar un servidor local o utilizar webhooks para comunicarse directamente con otros dispositivos o sistemas (como otros teléfonos móviles u ordenadores locales) dentro de tu red local (Wi-Fi).
+          <ul>
+            <li>Esta comunicación se produce exclusivamente de forma directa entre tu teléfono y los dispositivos locales de destino.</li>
+            <li>No se nos transmite ningún dato durante este proceso.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Cámara / Escáner de códigos de barras y QR:</strong><br>
+          Para escanear códigos de barras y QR se utiliza el escáner de códigos de Google Play Services (Google ML Kit) (ver sección 4).
+        </li>
+      </ul>
+
+      <h2>4. Uso de servicios de terceros (Google Play Store y Google Play Services)</h2>
+      <p>Para la distribución de la aplicación, así como para el reconocimiento de códigos de barras y QR, la app utiliza servicios de Google Ireland Limited, Gordon House, Barrow Street, Dublín 4, Irlanda:</p>
+      <ul>
+        <li>
+          <strong>Google Play Services Code Scanner (ML Kit):</strong><br>
+          Para escanear códigos se emplea el SDK de Google ML Kit. El proceso de escaneo y el análisis de la imagen de la cámara se realizan íntegramente de forma local en tu dispositivo. No se envían imágenes de la cámara ni el contenido de los códigos escaneados a Google. Como parte de la provisión y actualización del módulo de escaneo, Google recopila datos técnicos de diagnóstico y rendimiento (como descargas exitosas de modelos, informes de fallos, nombre del paquete de la app, versión de Android y un ID de instalación seudónimo).
+        </li>
+        <li>
+          <strong>Google Play Store y Android Vitals:</strong><br>
+          Al descargar, actualizar o ejecutar la aplicación a través de Google Play Store, Google procesa de forma independiente datos técnicos de uso y diagnóstico (como estado de instalación, modelo de dispositivo, versión de Android e informes anonimizados de fallos y rendimiento mediante Android Vitals) para garantizar la estabilidad y seguridad de la distribución.
+        </li>
+        <li>
+          <strong>Base jurídica:</strong><br>
+          El uso se basa en nuestro interés legítimo en ofrecer la aplicación y su función de escaneo de manera fiable, segura y eficiente (art. 6, apdo. 1, letra f del RGPD).
+        </li>
+      </ul>
+      <p>Para más información sobre la privacidad en Google, consulta la Política de Privacidad de Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a></p>
+
+      <h2>5. Copias de seguridad del sistema operativo (Android Auto-Backup)</h2>
+      <p>Si has activado la copia de seguridad automática del dispositivo en los ajustes del sistema Android (p.&nbsp;ej., mediante Google One / Google Drive), los datos locales de la aplicación (incluida la base de datos) se guardan de forma automática y cifrada en tu cuenta personal de Google. Esta copia de seguridad está sujeta a la configuración de tu cuenta de Google; nosotros no tenemos acceso a dichas copias. Puedes desactivar esta función en cualquier momento desde los ajustes de Android.</p>
+
+      <h2>6. Plazo de conservación y eliminación de tus datos</h2>
+      <p>Dado que todos los datos de la app se almacenan localmente en tu dispositivo, tú decides su duración. Puedes eliminar tus datos en cualquier momento dentro de la aplicación, borrar el almacenamiento de la app desde los ajustes de Android o eliminar todos los datos desinstalando la aplicación.</p>
+
+      <h2>7. Tus derechos como interesado</h2>
+      <p>De conformidad con el RGPD, en la medida en que se traten datos personales, te asisten los siguientes derechos frente al responsable:</p>
+      <ul>
+        <li>Derecho de acceso (art. 15 RGPD)</li>
+        <li>Derecho de rectificación (art. 16 RGPD)</li>
+        <li>Derecho de supresión (art. 17 RGPD)</li>
+        <li>Derecho a la limitación del tratamiento (art. 18 RGPD)</li>
+        <li>Derecho a la portabilidad de los datos (art. 20 RGPD)</li>
+        <li>Derecho de oposición al tratamiento (art. 21 RGPD)</li>
+      </ul>
+      <p>Asimismo, tienes derecho a presentar una reclamación ante una autoridad de control de protección de datos sobre el tratamiento de tus datos personales (art. 77 RGPD).</p>
+
+      <h2>8. Alojamiento de este sitio web (GitHub Pages)</h2>
+      <p>Esta política de privacidad se aloja a través de GitHub Pages (GitHub Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, EE.&nbsp;UU.). Al acceder a este sitio web, GitHub recopila por motivos técnicos datos de conexión (como tu dirección IP) en archivos de registro del servidor para garantizar la seguridad y entrega de la página (art. 6, apdo. 1, letra f del RGPD). Encontrarás más información en la <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Declaración de privacidad de GitHub</a>.</p>
+    </section>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer>
+    <span>Alles Wiegen &copy; 2026</span>
+    <a href="#">Volver arriba ↑</a>
+  </footer>
+
+  <!-- Script Modo Claro / Oscuro -->
+  <script>
+    const themeBtn = document.getElementById('theme-btn');
+    const sunIcon = document.getElementById('sun-icon');
+    const moonIcon = document.getElementById('moon-icon');
+    const htmlEl = document.documentElement;
+
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    
+    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+      setTheme('dark');
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const currentTheme = htmlEl.getAttribute('data-theme');
+      setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    });
+
+    function setTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      if (theme === 'dark') {
+        sunIcon.style.display = 'block';
+        moonIcon.style.display = 'none';
+      } else {
+        sunIcon.style.display = 'none';
+        moonIcon.style.display = 'block';
+      }
+    }
+  </script>
+
+</body>
+</html>
